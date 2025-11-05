@@ -1,1 +1,18 @@
-Welcome to the Inhoudelijke-validaties wiki!
+Welkom op de Wiki van de Inhoudelijke Validaties van NLCS++ Netbeheer.
+
+## Concept
+
+NLCS++ ondersteunt de verschillende fasen van het aanlegproces: van het aanleveren van de bestaande situatie tot de eindrevisie. Context voor het uitvoeren van inhoudelijke validaties is daarom van belang. 
+
+Voor het creëren van deze context bestaat er binnen de software de entiteit **Scope**. De attributen Tekeningtype, Status en de Bedrijfstoestand vormen de basis van een Scope. Aan een Scope zijn de **Validatieregels** gekoppeld met de bijbehorende **Ernst** (fout, waarschuwing, informerend). Een Validatieregel geeft de definitie van de betreffende controle. Elke validatieregel is uniek genummerd en is gekoppeld aan de objecttypes die gevalideerd worden (**Validatieobjecten**). Het onderstaande figuur illustreert schematisch de relaties tussen deze entiteiten.
+
+<img width="452" height="92" alt="image" src="https://github.com/user-attachments/assets/36324e3e-41b1-4221-a6c3-f0eddf5af0c6" />
+
+Aan een tekeningtype kunnen meerdere Scopes gekoppeld zijn. Dit geldt bijvoorbeeld voor het tekeningtype “Deelrevisie”.
+
+Definities van de verschillende scopes en validatieregels zijn vastgelegd in [NLCSValidatieRegels.xml](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/doc/NLCSValidatieRegels.xml). Deze zijn [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html) in leesbare vorm terug te vinden. 
+
+Dit concept, samen met de hiervoor genoemde definities, zijn verwerkt in de software van de inhoudelijke validaties. 
+
+## Testbestanden
+Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/tree/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars helpen bij het integreren van de software in hun oplossing.
