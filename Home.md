@@ -10,9 +10,9 @@ Voor het creëren van deze context bestaat er binnen de software de entiteit **S
 
 Aan een tekeningtype kunnen meerdere Scopes gekoppeld zijn. Dit geldt bijvoorbeeld voor het tekeningtype “Deelrevisie”.
 
-Definities van de verschillende scopes en validatieregels zijn vastgelegd in [NLCSValidatieRegels.xml](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/doc/NLCSValidatieRegels.xml). Deze zijn [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html) in leesbare vorm terug te vinden. 
+Definities van de verschillende scopes en validatieregels zijn vastgelegd in [NLCSValidatieRegels.xml](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/doc/NLCSValidatieRegels.xml). Deze zijn [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/doc/NLCSValidatieRegels.html) in leesbare vorm terug te vinden. 
 
 Dit concept, samen met de hiervoor genoemde definities, zijn verwerkt in de software van de inhoudelijke validaties. 
 
 ## Testbestanden
-Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/tree/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars helpen bij het integreren van de software in hun oplossing.
+Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars helpen bij het integreren van de software in hun oplossing.

@@ -1,6 +1,6 @@
 # 1. **Download release**
 
-Download de [meest recente release](https://github.com/keronic/nlcspp_inhoudelijke_validaties_temp/releases/latest) van de NLCS++ inhoudelijk validatie. Unzip deze:
+Download de [meest recente release](https://github.com/mijnaansluiting/Inhoudelijke-validaties/releases/latest) van de NLCS++ inhoudelijk validatie. Unzip deze:
 
 ```console
 dist
