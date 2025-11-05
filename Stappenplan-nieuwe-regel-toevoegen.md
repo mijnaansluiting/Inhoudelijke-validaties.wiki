@@ -36,7 +36,7 @@ Definieer vervolgens binnen welke scope(s) de regel gevalideerd moet worden en w
 
 Implementeer de regel als een Schematron abstract pattern in `validation_schemas/abstract_patterns/v11/[regelsoort]/[regelnaam].sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
 - De regel moet abstract zijn (`abstract="true"`)
-- Geeft de properties die van belang zijn voor het validatierapport mee. Zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie#4-verwerken-validatierapport) voor de mogelijke waarden
+- Geeft de properties die van belang zijn voor het validatierapport mee. Zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie#4-verwerk-validatierapport) voor de mogelijke waarden
 - Gebruik messages (in `localization/messages.xml`) om lokalisatie van de validatieberichten toe te passen. Maak hiervoor gebruik van `keronic:get-translation('message-id')` of `keronic:get-translation-and-replace-placeholders('message-id', ['Foo', 'Bar'])`. 
 
 ```xml
