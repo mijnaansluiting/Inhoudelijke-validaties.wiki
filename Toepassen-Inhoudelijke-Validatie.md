@@ -144,11 +144,11 @@ Naast het bericht worden er `svrl:property-reference` elementen gegenereerd die 
 Hiervoor zijn de volgende waarden mogelijk:
 | Veld          | Omschrijving | Verplicht? |
 | ---           | ---          |:---:       |
-| `scope`       | De [scope](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#Bestaande%20Situatie%20alle%20bedrijfstoestanden) waarbinnen de regel gevalideerd is | ✓* |
-| `rule-number` | Het [nummer](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1) van de validatieregel (zonder 'R.') | ✓ |
+| `scope`       | De scope waarbinnen de regel gevalideerd is | ✓* |
+| `rule-number` | Het nummer van de validatieregel (zonder 'R.') | ✓ |
 | `severity`    | Het niveau van de gefaalde validatie binnen zijn scope (`Fout` of `Informerend`)| ✓ |
 | `object-type` | Het object type waarop de validatie heeft plaatsgevonden | ✓* |
 | `object-id`   | Het object ID van het object waarop de validatie heeft plaatsgevonden | ✓* |
 | `geometries`  | De geometrie(ën) waarop de validatie gefaald is | |
 
-_* Met uitzondering voor [R.1](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1), deze dekt de structuur van het document, niet de objecten zelf._
+_* Met uitzondering voor R.1, deze dekt de structuur van het document, niet de objecten zelf._
