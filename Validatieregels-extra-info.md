@@ -3,7 +3,7 @@ Positief betekend dat deze data volgens alle Schematron regels moet slagen. Nega
 
 ***
 
-# R.1 - [Bestand bevat NLCS Objecten](https://keronic.github.io/nlcspp_inhoudelijke_validaties_temp/doc/NLCSValidatieRegels.html#R.1)
+# R.1 - Bestand bevat NLCS Objecten
 Er worden 2 bestanden getest:
 
 ## Positief
