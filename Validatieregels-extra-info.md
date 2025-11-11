@@ -3,7 +3,7 @@
 Hieronder volgt een overzicht van alle validatieregels met een omschrijving voor hoe deze momenteel getest worden.
 Per regel bestaan positieve en negatieve situaties (wanneer de validatie respectievelijk moet slagen en falen), welke met bulletpoints worden aangegeven. 
 
-Waar nodig wordt ook een visualisatie van de data weergegeven. Deze afbeeldingen zijn direct uit de huidige testdata gegenereerd.
+Waar nodig wordt ook een visualisatie van de data weergegeven. Deze afbeeldingen zijn direct uit de actuele testdata gegenereerd.
 
 ## R.1 - Bestand bevat NLCS Objecten
 
@@ -79,7 +79,7 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 - Vlak K waarvan alle punten buiten het projectvlak liggen maar een ribbe binnen het projectvlak valt
 - Vlak L sluit projectvlak volledig in
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/passing/passing.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/passing/passing.svg)
 
 ### Negatief
 
@@ -87,23 +87,23 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 - Punt B volledig buiten projectvlak
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/point_outside.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/point_outside.svg)
 
 - Punt B volledig buiten projectvlak in concave deel van polygon
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/point_outside_in_concave_area.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/point_outside_in_concave_area.svg)
 
 #### Lijngeometrie
 
 - Lijn B volledig buiten projectvlak
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/line_fully_outside.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/line_fully_outside.svg)
 
 #### Vlakgeometrie
 
 - Vlak B volledig buiten projectvlak 
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/area_fully_outside.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.3/failing/area_fully_outside.svg)
 
 ## R.4 - Lijn geometrie
 
@@ -114,13 +114,13 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 - Lijn B met lijnsegmenten tussen 10cm en 50m is
 - Lijn B met hoek van minder dan 45 graden tussen lijnsegmenten
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/passing/mskabel.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/passing/mskabel.svg)
 
 #### Vlakgeometrie
 
 - Vlak B met lijnsegmenten waarvan lengte tussen 10cm en 50m is
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/passing/msstation.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/passing/msstation.svg)
 
 ### Negatief
 
@@ -128,25 +128,25 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 - Lijn B met lijnsegment korter dan 10cm
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_line_too_short.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_line_too_short.svg)
 
 - Lijn B met lijnsegment langer dan 50m
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_line_too_long.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_line_too_long.svg)
 
 - Lijn B met hoek van meer dan 45 graden tussen lijnsegmenten
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_angle_too_steep.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/mskabel_angle_too_steep.svg)
 
 #### Vlakgeometrie
 
 - Lijn B met lijnsegment korter dan 10cm
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/msstation_line_too_short.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/msstation_line_too_short.svg)
 
 - Lijn B met lijnsegment langer dan 50m
 
-![](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/msstation_line_too_long.svg)
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.4/failing/msstation_line_too_long.svg)
 
 ## R.5 - GisId en AssetId
 
@@ -412,92 +412,141 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 - Zonder `Thema`
 
 ## R.20 - Topologie punt objecten Elec
-De volgende situaties worden getest:
 
 ### Positief
-- MSmof correct verbonden met kabel
-- MSoverdrachtspunt verbonden met kabel
-![image](https://github.com/user-attachments/assets/29b0654e-029c-417b-b15a-6ac76529bd90)
+- MSmof C aan een uiteinde van MSkabel B
+- MSmof D op een knik van MSkabel B
+- MSmof E midden op een segment van MSkabel B
 
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/passing/msmof.svg)
+
+- MSoverdrachtspunt C aan een uiteinde van MSkabel B
+- MSoverdrachtspunt D op een knik van MSkabel B
+- MSoverdrachtspunt E midden op een segment van MSkabel B
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/passing/msoverdrachtspunt.svg)
 
 ### Negatief
-- MSmof totaal niet verbonden met kabel
-- MSmof ligt onder de kabel (andere z-coordinaat dan de kabel)
-![image](https://github.com/user-attachments/assets/ed595568-3717-48a6-aadc-06d0c7011828)
+
+#### MSmof
+
+- C niet verbonden aan een MSkabel
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msmof_totally_disconnected.svg)
+
+- C ligt onder MSkabel B (andere z-coordinaat dan de kabel)
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msmof_height_disconnected.svg)
+
+- C verbonden aan LSkabel B
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msmof_connected_to_lskabel.svg)
+
+#### MSoverdrachtspunt
+
+- C niet verbonden aan een MSkabel
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msoverdrachtspunt_totally_disconnected.svg)
+
+- C ligt onder MSkabel B (andere z-coordinaat dan de kabel)
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msoverdrachtspunt_height_disconnected.svg)
+
+- C verbonden aan LSkabel B
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.20/failing/msoverdrachtspunt_connected_to_lskabel.svg)
 
 ## R.21 - Geldig eindpunt kabel
-De volgende situaties worden getest:
 
 ### Positief
-- Kabels verbonden aan zowel een correcte mof als correct station
-- Kabels niet verbonden maar met status verlaten
-![image](https://github.com/user-attachments/assets/4263b0c4-7e4d-4193-b976-f2b99ca0a061)
+- MSkabel B met uiteinden verbonden met MSoverdrachtspunt D en MSmof E
+- MSkabel C met uiteinden verbonden met MSmof E en MSstation F
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.21/passing/mskabel.svg)
+
+- MSkabel B met onverbonden uiteinden maar met `Bedrijfstoestand` VERLATEN
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.21/passing/mskabel_disconnected_but_verlaten.svg)
+
+- MSkabel B met onverbonden uiteinden maar liggend buiten projectvlak A
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.21/passing/mskabel_disconnected_but_outside_of_area.svg)
 
 ### Negatief
-- Kabels niet verbonden aan geldige objecten
-![image](https://github.com/user-attachments/assets/cd592764-1b1c-4f13-8dfa-a915f67dcea4)
-- Kabel aan 1 eind niet verbonden
-![image](https://github.com/user-attachments/assets/7347d8df-61ba-4042-8e2d-d742ee980aa7)
+
+#### MSkabel
+
+- B met onverbonden uiteinden
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.21/failing/mskabel_both_ends_disconnected.svg)
+
+- B met 1 uiteinde verbonden met MSoverdrachtspunt C en 1 onverbonden uiteinde
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.21/failing/mskabel_one_end_disconnected.svg)
 
 ## R.22 - Kabels zelfde Netvlak
-De volgende situaties worden getest:
+
+In deze situatie wordt voor alle voorbeelden uitgegaan van dezelfde tekening:
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.22/passing/mskabel.svg)
 
 ### Positief
-- MSkabel verbonden aan een andere MSkabel
-![image](https://github.com/user-attachments/assets/cd06b43f-e6b7-4c35-8f47-77a2108b9340)
+- MSkabel B verbonden met MSkabel C via MSmof D
 
 ### Negatief
-- MSKabel verbonden aan een LSkabel
-- MSKabel verbonden aan een HSkabel
-![image](https://github.com/user-attachments/assets/7f8b381d-071e-459e-b0f7-59ef079f2454z)
+
+#### MSkabel
+
+- B verbonden met LSkabel C via LSmof D
+- B verbonden met HSkabel C via LSmof D
 
 ## R.23 - Verbonden kabels zelfde kenmerken
-De volgende situaties worden getest:
+
+In deze situatie wordt voor alle voorbeelden uitgegaan van dezelfde tekening:
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/main/assets/R.23/passing/mskabel.svg)
 
 ### Positief
-- 2 MSkabels aan elkaar verbonden met dezelfde kenmerken
+
+- MSkabel B verbonden met MSkabel C via MSmof D, beide kabels hebben een overeenkomende `Bedrijfstoestand`, `Spanningsniveau`, `Subnettype` en `Verbindingnummer`
 
 ### Negatief
-- 2 MSkabels aan elkaar verbonden waar de Bedrijfstoestand niet met elkaar overeenkomen
-- 2 MSkabels aan elkaar verbonden waar het `Spanningsniveau` niet met elkaar overeenkomen
-- 2 MSkabels aan elkaar verbonden waar het `Subnettype` niet met elkaar overeenkomen
-- 2 MSkabels aan elkaar verbonden waar het `Verbindingnummer` niet met elkaar overeenkomen
+
+#### MSkabel
+
+- B verbonden met MSkabel C via MSmof D, maar `Bedrijfstoestand` komt niet overeen
+- B verbonden met MSkabel C via MSmof D, maar `Spanningsniveau` komt niet overeen
+- B verbonden met MSkabel C via MSmof D, maar `Subnettype` komt niet overeen
+- B verbonden met MSkabel C via MSmof D, maar `Verbindingnummer` komt niet overeen
 
 ## R.24 - Fase MS Kabel
-De volgende situaties worden getest
 
 ### Positief
-### 3 Fasen
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `3x` zijn
 
-### L1
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `1x` zijn
-
-### L2
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `1x` zijn
-
-### L3
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `1x` zijn
-
-### N
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `1x` zijn
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `3x` zijn
+- MSkabel met `FaseAanduiding` _3 FASEN_ waar de eerste 2 characters van `Uitvoering` _3x_ zijn
+- MSkabel met `FaseAanduiding` _3 FASEN_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _3x_ zijn
+- MSkabel met `FaseAanduiding` _L1_ waar de eerste 2 characters van `Uitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _L1_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _L2_ waar de eerste 2 characters van `Uitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _L2_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _L3_ waar de eerste 2 characters van `Uitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _L3_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _1x_ zijn
+- MSkabel met `FaseAanduiding` _N_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ en `OmschrijvingUitvoering` _Onbekend_
 
 ### Negatief
-### 3 Fasen
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `1x` zijn
 
-### L1
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `3x` zijn
+#### MSkabel
 
-### L2
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `3x` zijn
-
-### L3
-- MSkabel met een `FaseAanduiding` waar de eerste 2 characters `3x` zijn
+- Met `FaseAanduiding` _3 FASEN_ waar de eerste 2 characters van `Uitvoering` _1x_ zijn
+- Met `FaseAanduiding` _3 FASEN_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _1x_ zijn
+- Met `FaseAanduiding` _L1_ waar de eerste 2 characters van `Uitvoering` _3x_ zijn
+- Met `FaseAanduiding` _L1_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _3x_ zijn
+- Met `FaseAanduiding` _L2_ waar de eerste 2 characters van `Uitvoering` _3x_ zijn
+- Met `FaseAanduiding` _L2_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _3x_ zijn
+- Met `FaseAanduiding` _L3_ waar de eerste 2 characters van `Uitvoering` _3x_ zijn
+- Met `FaseAanduiding` _L3_ en `Uitvoering` _KEUZE ONTBREEKT IN LIJST_ waar de eerste 2 characters van `OmschrijvingUitvoering` _3x_ zijn
 
 ## R.25 - Verbonden kabels juiste fase
-De volgende situaties worden getest:
 
 ### Positief
 - 1 kabel
