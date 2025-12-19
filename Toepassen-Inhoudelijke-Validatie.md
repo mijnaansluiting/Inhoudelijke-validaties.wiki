@@ -1,3 +1,5 @@
+Hieronder is een gedetailleerd stappenplan om zelf inhoudelijke validatie te implementeren binnen je applicatie. Een aantal uitgewerkte voorbeelden zijn [hier](https://github.com/krn-sytse/Inhoudelijke-validaties-examples) ter inspiratie te vinden. 
+
 # 1. **Download release**
 
 Download de [meest recente release](https://github.com/mijnaansluiting/Inhoudelijke-validaties/releases/latest) van de NLCS++ inhoudelijk validatie. Unzip deze:
