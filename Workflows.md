@@ -1,8 +1,8 @@
-# Doc Validation CI
+# [Doc Validation CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/DocValidation.yml)
 
 ## Trigger
 
-Aanmaken/updaten van een pull request en bij een push naar `main`.
+Aanmaken/updaten van een pull request en bij een push naar `main` of `develop` wanneer er wijzigingen zijn in de map `doc/`.
 
 ## Stappen
 
@@ -18,31 +18,31 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
    Genereert `NLCSValidatieRegels.html` en controleert of deze overeenkomt met de huidige inhoud van het bestand. 
 
-## Voorbeeld falende run
+4. **Generate and compare SVGs** 
 
-<img width="1364" height="263" alt="image" src="https://github.com/user-attachments/assets/3cb3512c-c9f7-40fc-993d-318cfb5670cf" />
+   Genereert visualisaties van de testdata in `assets/` en controleert of deze overeenkomt met de huidige inhoud van het bestand. 
 
-# Rule Coverage CI
+# [Rule Coverage CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/RuleCoverage.yml)
 
 ## Trigger
 
-Aanmaken/updaten van een pull request en bij een push naar `main`.
+Aanmaken/updaten van een pull request en bij een push naar `main` of `develop`.
 
 ## Stappen
 
 1. **Check rule coverage** 
 
-   Controleert of alle regels uit `doc/NLCSValidatieRegels.xml` gedekt zijn in `validation_schemas/base/v11.sch`. Workflow faalt indien regels niet geïmplementeerd zijn en/of niet bestaande regels in het Schematron bestand aanwezig zijn.
+   Controleert of alle regels uit `doc/NLCSValidatieRegels.xml` gedekt zijn in `validation_schemas/base/v12.sch`. Workflow faalt indien regels niet geïmplementeerd zijn en/of niet bestaande regels in het Schematron bestand aanwezig zijn.
 
 ## Voorbeeld falende run
 
 <img width="913" height="288" alt="image" src="https://github.com/user-attachments/assets/d765f1c2-b3cd-4b00-8ac2-5dd25e2e561a" />
 
-# Rule Validation CI
+# [Rule Validation CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/RuleValidation.yml)
 
 ## Trigger
 
-Aanmaken/updaten van een pull request en bij een push naar `main`.
+Aanmaken/updaten van een pull request en bij een push naar `main` of `develop`.
 
 ## Stappen
 
@@ -50,33 +50,35 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
    Installeert de benodigde Saxon-HE en SchXslt2 afhankelijkheden.
 
-2. **Transpile phases to XSL** 
+2. **Validate rule test data XSD compliance**
 
-   Transpileert de Schematron bestanden naar een apart XSL bestand per fase (regel). Hierdoor is het mogelijk om per regel geïsoleerd te testen.  
+   Controlleert of de testbestanden in `test/rule_validation_data/` voldoen aan de NLCS++ XSD.
 
-3. **Validate templates** 
+3. **Transpile phases to XSL** 
 
-   Voert de validatie van de regel-specifieke testdata uit. Hierbij wordt voor elke regel zowel de slagende als falende testdata (respectievelijk te vinden in `templates/v11/[regelnummer]/passing` en `templates/v11/[regelnummer]/failing`) gebruikt en wordt er voor elke test een validatierapport gegenereerd. 
+   Transpileert de Schematron bestanden naar een apart XSL bestand per fase (regel). Hierdoor is het mogelijk om elke regel geïsoleerd te testen.  
 
-4. **Upload validation results**
+4. **Validate rules** 
 
-   Upload de validatierapporten als een artifact, wat nuttig zijn bij het debuggen van de tests of workflow.
+   Voert de validatie van de regel-specifieke testdata uit. Hierbij wordt voor elke regel zowel de slagende als falende testdata gebruikt en wordt er voor elke test een validatierapport gegenereerd. 
 
-5. **Validate test reports** 
+5. **Upload validation reports**
+
+   Uploadt de validatierapporten als een artifact, wat nuttig kan zijn bij het debuggen van de tests of workflow.
+
+6. **Validate test reports** 
    
    Controlleert of elk validatierapport van de slagende testdata geslaagd is (geen falende asserts bevat), en elk validatierapport van de falende testdata gefaald is (op zijn minst één falende assert bevat). 
 
-## Voorbeeld falende* run
+7. **Check rule object coverage**
 
-<img width="1348" height="630" alt="image" src="https://github.com/user-attachments/assets/2d72d4aa-e686-419d-8e91-84075f1a65e1" />
+   Controlleert per regel of elk validatieobject dat verwacht wordt op zijn minst in één falend validatierapport voorkomt. 
 
-_*Artifact wordt ook geüpload bij een succesvolle run._
-
-# Scope Validation CI
+# [Scope Validation CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/ScopeValidation.yml)
 
 ## Trigger
 
-Aanmaken/updaten van een pull request en bij een push naar `main`.
+Aanmaken/updaten van een pull request en bij een push naar `main` of `develop`.
 
 ## Stappen
 
@@ -88,7 +90,7 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
    Maakt kopieën van de bestanden in `validation_schemas/abstract_patterns` waarbij aan elke context (bijvoorbeeld `nlcs:MSkabel`) een filter wordt toegevoegd dat controleert of de validatie van de regel uitgevoerd moet worden afhankelijk van de scope van de context. Deze kopieën worden in `validation_schemas/abstract_patterns_scope_checks` opgeslagen. 
 
-   Vervolgens wordt er een kopie gemaakt van het Schematron basisbestand `validation_schemas/base/v11.sch` die gebruikt maakt van de zojuist gekopieërde `abstract_patterns_scope_check` bestanden. Deze kopie wordt in `validation_schemas/base_scope_checks/v11.sch` opgeslagen.
+   Vervolgens wordt er een kopie gemaakt van het Schematron basisbestand `validation_schemas/base/v12.sch` die gebruikt maakt van de zojuist gekopieërde `abstract_patterns_scope_check` bestanden. Deze kopie wordt in `validation_schemas/base_scope_checks/v12.sch` opgeslagen.
 
 3. **Transpile Schematron to XSL**
 
@@ -96,15 +98,11 @@ Aanmaken/updaten van een pull request en bij een push naar `main`.
 
 4. **Validate scopes**
 
-   Voor elke scope worden kopieën gemaakt van het `test/scope_validation_data/v11/scope_template.xml` met alle mogelijk combinaties van tekening type, status en bedrijfstoestand. Dit template bestand bevat elk NLCS++ objecttype dat gevalideerd wordt.
+   Voor elke scope worden kopieën gemaakt van het `test/scope_validation_data/v12/scope_template.xml` met alle mogelijk combinaties van tekening type, status en bedrijfstoestand. Dit template bestand bevat elk NLCS++ objecttype dat gevalideerd wordt.
 
    Vervolgens wordt er met elke kopie een validatie uitgevoerd. Het validatierapport wordt uitgelezen om vast te leggen welke validatieregels uitgevoerd zijn (slagend dan wel falend). Deze worden vervolgens vastgelegd, samen met de regels die verwacht waren, de regels die missen en de regels die niet verwacht waren met wel uitgevoerd zijn. Als er missende of onbedoelde validatieregels aanwezig zijn wordt de dit gerapporteerd en zal de workflow falen.
 
-## Voorbeeld falende run
-
-<img width="1325" height="899" alt="image" src="https://github.com/user-attachments/assets/5fd19fbe-e263-4080-95f8-1b45720c2b2b" />
-
-# Deliverables
+# [Deliverables](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/Deliverables.yml)
 
 ## Trigger
 
@@ -118,9 +116,9 @@ Pushen van een tag, startend met `v` (bijvoorbeeld `v1.0.0`).
 
 2. **Add scope checks:** 
 
-   Maakt kopieën van de bestanden in `validation_schemas/abstract_patterns` waarbij aan elke context (bijvoorbeeld `nlcs:MSkabel`) een filter wordt toegevoegd dat controleert of de validatie van de regel uitgevoerd moet worden afhankelijk van de scope van de context. Deze kopieën worden in `validation_schemas/abstract_patterns_scope_checks` opgeslagen. 
+   Maakt kopieën van de bestanden in `validation_schemas/abstract_patterns/` waarbij aan elke context (bijvoorbeeld `nlcs:MSkabel`) een filter wordt toegevoegd dat controleert of de validatie van de regel uitgevoerd moet worden afhankelijk van de scope van de context. Deze kopieën worden in `validation_schemas/abstract_patterns_scope_checks/` opgeslagen. 
 
-   Vervolgens wordt er een kopie gemaakt van het Schematron basisbestand `validation_schemas/base/v11.sch` die gebruikt maakt van de zojuist gekopieërde `abstract_patterns_scope_check` bestanden. Deze kopie wordt in `validation_schemas/base_scope_checks/v11.sch` opgeslagen.
+   Vervolgens wordt er een kopie gemaakt van het Schematron basisbestand `validation_schemas/base/v12.sch` die gebruikt maakt van de zojuist gekopieërde `abstract_patterns_scope_check` bestanden. Deze kopie wordt in `validation_schemas/base_scope_checks/v12.sch` opgeslagen.
 
 3. **Transpile Schematron to XSL**
 
@@ -131,7 +129,7 @@ Pushen van een tag, startend met `v` (bijvoorbeeld `v1.0.0`).
    Kopieert en verpakt de benodigde bestanden voor de release in `dist.zip`: 
    - De zojuist getranspileerde XSL-representatie van de Schematron bestanden
    - De benodigde XSL functies voor o.a. geometrie en configuratie
-   - Configuratiebestanden uit `doc` en `configuration`
+   - Configuratiebestanden uit `doc/` en `configuration/`
    - Lokalisaties (Nederlands en Engels) van de berichten voor falende asserts 
 
 5. **Upload deliverables**
@@ -141,8 +139,4 @@ Pushen van een tag, startend met `v` (bijvoorbeeld `v1.0.0`).
 6. **Upload release**
 
    Upload de deliverables (naast de source code) als een release op GitHub.  
-
-## Voorbeeld succesvolle release
-
-<img width="1246" height="591" alt="image" src="https://github.com/user-attachments/assets/39e906f2-2a4b-4f4b-962b-7dd979e39b59" />
 
