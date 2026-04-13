@@ -34,9 +34,6 @@ Aanmaken/updaten van een pull request en bij een push naar `main` of `develop`.
 
    Controleert of alle regels uit `doc/NLCSValidatieRegels.xml` gedekt zijn in `validation_schemas/base/v12.sch`. Workflow faalt indien regels niet geïmplementeerd zijn en/of niet bestaande regels in het Schematron bestand aanwezig zijn.
 
-## Voorbeeld falende run
-
-<img width="913" height="288" alt="image" src="https://github.com/user-attachments/assets/d765f1c2-b3cd-4b00-8ac2-5dd25e2e561a" />
 
 # [Rule Validation CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/RuleValidation.yml)
 
