@@ -155,9 +155,6 @@ Naast het bericht worden er `svrl:property-reference` elementen gegenereerd die 
     </gml:LineString>
   </svrl:text>
 </svrl:property-reference>
-<svrl:text>
-  Een lijnsegment is korter dan 10cm of langer dan 50m.
-</svrl:text>
 ```
 Hiervoor zijn de volgende waarden mogelijk:
 | Veld          | Omschrijving                                                                     | Verplicht? |
