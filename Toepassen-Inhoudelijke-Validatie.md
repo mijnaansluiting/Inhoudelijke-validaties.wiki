@@ -61,7 +61,7 @@ In het onderstaande voorbeeld wordt het volgende (incomplete) NLCS++ object geva
 </MSkabel>
 ```
 
-Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde informatie of de falende validaties. Hieronder is een snippet uit een rapport met falende validaties:
+Het rapport bevat informatie over de uitgevoerde validaties en gedetailleerde informatie of de falende validaties. Hieronder is een sectie uit een rapport met falende validaties:
 
 ```xml
 ...
@@ -156,7 +156,7 @@ Naast het bericht worden er `svrl:property-reference` elementen gegenereerd die 
   </svrl:text>
 </svrl:property-reference>
 <svrl:text>
-    Een lijnsegment is korter dan 10cm of langer dan 50m.
+  Een lijnsegment is korter dan 10cm of langer dan 50m.
 </svrl:text>
 ```
 Hiervoor zijn de volgende waarden mogelijk:
