@@ -6,39 +6,39 @@ Per regel bestaan positieve en negatieve situaties (wanneer de validatie respect
 
 ## R.3 - Geometrie binnen Projectvlak
 
-In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectvlak.
+In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projectvlak.
 
 ### Positief
 
-- Punt B volledig binnen projectvlak
-- Punt C exact op rand van projectvlak
-- Lijn D volledig binnen projectvlak
-- Lijn E met één punt volledig binnen en één punt volledig buiten projectvlak
-- Lijn F met punten volledig buiten maar ribbe binnen projectvlak
-- Lijn G met één punt buiten en één punt exact op rand projectvlak 
-- Lijn H met een ribbe exact op ribbe van projectvlak maar ook punten buiten projectvlak
-- Vlak I volledig binnen projectvlak
-- Vlak J waarvan alle punten binnen het projectvlak liggen maar een ribbe buiten het projectvlak valt
-- Vlak K waarvan alle punten buiten het projectvlak liggen maar een ribbe binnen het projectvlak valt
-- Vlak L sluit projectvlak volledig in
+- Punt `B` volledig binnen projectvlak
+- Punt `C` exact op rand van projectvlak
+- Lijn `D` volledig binnen projectvlak
+- Lijn `E` met één punt volledig binnen en één punt volledig buiten projectvlak
+- Lijn `F` met punten volledig buiten maar ribbe binnen projectvlak
+- Lijn `G` met één punt buiten en één punt exact op rand projectvlak 
+- Lijn `H` met een ribbe exact op ribbe van projectvlak maar ook punten buiten projectvlak
+- Vlak `I` volledig binnen projectvlak
+- Vlak `J` waarvan alle punten binnen het projectvlak liggen maar een ribbe buiten het projectvlak valt
+- Vlak `K` waarvan alle punten buiten het projectvlak liggen maar een ribbe binnen het projectvlak valt
+- Vlak `L` sluit projectvlak volledig in
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/passing/passing.svg)
 
 ### Negatief
 
-- Punt B volledig buiten projectvlak
+- Punt `B` volledig buiten projectvlak
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msmof_point_outside.svg)
 
-- Punt B volledig buiten projectvlak in concave deel van polygon
+- Punt `B` volledig buiten projectvlak in concave deel van polygon
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msmof_point_outside_in_concave_area.svg)
 
-- Lijn B volledig buiten projectvlak
+- Lijn `B` volledig buiten projectvlak
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/mskabel_line_fully_outside.svg)
 
-- Vlak B volledig buiten projectvlak 
+- Vlak `B` volledig buiten projectvlak 
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msstation_area_fully_outside.svg)
 
@@ -46,33 +46,33 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Lijn B waarvan het linkersegment net minder dan 50m en rechtersegment net meer dan 10cm lang is, met een hoek van 45 graden tussen beide segmenten 
+- Lijn `B` waarvan het linkersegment net minder dan 50m en rechtersegment net meer dan 10cm lang is, met een hoek van 45 graden tussen beide segmenten 
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/passing/mskabel.svg)
 
-- Vlak B waarvan het meest linkse segment net minder dan 50m en het meest rechtse segment net meer dan 10cm lang is
+- Vlak `B` waarvan het meest linkse segment net minder dan 50m en het meest rechtse segment net meer dan 10cm lang is
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/passing/msstation.svg)
 
 ### Negatief
 
-- Lijn B met lijnsegment korter dan 10cm aan de rechterkant
+- Lijn `B` met lijnsegment korter dan 10cm aan de rechterkant
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_line_too_short.svg)
 
-- Lijn B met lijnsegment langer dan 50m aan de rechterkant
+- Lijn `B` met lijnsegment langer dan 50m aan de rechterkant
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_line_too_long.svg)
 
-- Lijn B met hoek van meer dan 45 graden tussen lijnsegmenten
+- Lijn `B` met hoek van meer dan 45 graden tussen lijnsegmenten
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_angle_too_steep.svg)
 
-- Lijn B met lijnsegmenten korter dan 10cm
+- Lijn `B` met lijnsegmenten korter dan 10cm
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/msstation_line_too_short.svg)
 
-- Lijn B met lijnsegment langer dan 50m
+- Lijn `B` met lijnsegment langer dan 50m
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/msstation_line_too_long.svg)
 
@@ -80,19 +80,19 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Mof C aan een uiteinde van kabel B
-- Mof D op een knik van kabel B
-- Mof E midden op een segment van kabel B
+- Mof `C` aan een uiteinde van kabel `B`
+- Mof `D` op een knik van kabel `B`
+- Mof `E` midden op een segment van kabel `B`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/passing/msmof.svg)
 
 ### Negatief
 
-- Mof C niet verbonden aan een kabel
+- Mof `C` niet verbonden aan een kabel
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/failing/msmof_disconnected.svg)
 
-- Mof C verbonden met een kabel van ander netvlak
+- Mof `C` verbonden met kabel `B` van een ander netvlak
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/failing/msmof_connected_to_lskabel.svg)
 
@@ -100,39 +100,39 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- MSkabel B met uiteinden verbonden met MSoverdrachtspunt D en MSmof E
-- MSkabel C met uiteinden verbonden met MSmof E en MSstation F
+- MSkabel `B` met uiteinden verbonden met MSoverdrachtspunt `D` en MSmof `E`
+- MSkabel `C` met uiteinden verbonden met MSmof `E` en MSstation `F`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel.svg)
 
-- LSkabel B met uiteinden verbonden met LSoverdrachtspunt E en LSmof F
-- LSkabel C met uiteinden verbonden met LSmof F en OVLoverdrachtspunt G
-- LSkabel D met uiteinden verbonden met MSstation H en LSkast I
+- LSkabel `B` met uiteinden verbonden met LSoverdrachtspunt `E` en LSmof `F`
+- LSkabel `C` met uiteinden verbonden met LSmof `F` en OVLoverdrachtspunt `G`
+- LSkabel `D` met uiteinden verbonden met MSstation `H` en LSkast `I`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/lskabel.svg)
 
-- Eaarddraad B met uiteinden verbonden met MSmof F en LSmof G  
-- Eaarddraad C met uiteinden verbonden met LSmof G en Eaardmof H  
-- Eaarddraad D met uiteinden verbonden met Eaardpen I en MSstation J
-- Eaarddraad E met uiteinden verbonden met LSkast K en MSstation L
+- Eaarddraad `B` met uiteinden verbonden met MSmof `F` en LSmof `G`
+- Eaarddraad `C` met uiteinden verbonden met LSmof `G` en Eaardmof `H`
+- Eaarddraad `D` met uiteinden verbonden met Eaardpen `I` en MSstation `J`
+- Eaarddraad `E` met uiteinden verbonden met LSkast `K` en MSstation `L`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/eaarddraad.svg)
 
-- Kabel B met onverbonden uiteinden maar met `Bedrijfstoestand` VERLATEN
+- Kabel `B` met onverbonden uiteinden maar met `Bedrijfstoestand` VERLATEN
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel_disconnected_but_verlaten.svg)
 
-- Kabel B met onverbonden uiteinden maar liggend buiten projectvlak A
+- Kabel `B` met onverbonden uiteinden maar liggend buiten projectvlak `A`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel_disconnected_but_outside_of_area.svg)
 
 ### Negatief
 
-- Kabel B met beide uiteinden onverbonden
+- Kabel `B` met beide uiteinden onverbonden
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/failing/mskabel_both_ends_disconnected.svg)
 
-- Kabel B met 1 geldig eindpunt C, maar 1 eindpunt onverbonden 
+- Kabel `B` met 1 geldig eindpunt `C`, maar 1 eindpunt onverbonden 
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/failing/mskabel_one_end_disconnected.svg)
 
@@ -140,13 +140,13 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Kabel B, kabel C en mof D van zelfde netvlak
+- Kabel `B`, kabel `C` en mof `D` van hetzelfde netvlak
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.22/passing/mskabel.svg)
 
 ### Negatief
 
-- Kabel B en mof D van zelfde netvlak, maar kabel C van ander netvlak
+- Kabel `B` en mof `D` van zelfde netvlak, maar kabel `C` van ander netvlak
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.22/failing/mskabel_to_lskabel_through_msmof.svg)
 
@@ -154,16 +154,16 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Kabel B verbonden met kabel C via mof D, beide kabels hebben een overeenkomende `Bedrijfstoestand`, `Spanningsniveau`, `Subnettype` en `Verbindingnummer`
+- Kabel `B` verbonden met kabel `C` via mof `D`, beide kabels hebben een overeenkomende `Bedrijfstoestand`, `Spanningsniveau`, `Subnettype` en `Verbindingnummer`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.23/passing/mskabel.svg)
 
 ### Negatief
 
-- Kabel B verbonden met kabel C via mof D, maar `Bedrijfstoestand` komt niet overeen
-- Kabel B verbonden met kabel C via mof D, maar `Spanningsniveau` komt niet overeen
-- Kabel B verbonden met kabel C via mof D, maar `Subnettype` komt niet overeen
-- Kabel B verbonden met kabel C via mof D, maar `Verbindingnummer` komt niet overeen
+- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Bedrijfstoestand` komt niet overeen
+- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Spanningsniveau` komt niet overeen
+- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Subnettype` komt niet overeen
+- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Verbindingnummer` komt niet overeen
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.23/failing/mskabel_bedrijfstoestand_mismatch.svg)
 
@@ -171,41 +171,41 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Mof B met 1 verbonden kabel C waarvan de `FaseAanduiding` `N` is
+- Mof `B` met 1 verbonden kabel `C` waarvan de `FaseAanduiding` `N` is
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_1_cable.svg)
 
-- Mof B met 2 verbonden kabels C en D waarvan de `FaseAanduiding` gelijk zijn
+- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` gelijk zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_2_cables_3_fasen.svg)
 
-- Mof B met 3 verbonden kabels C, D en E waarvan de `FaseAanduiding` gelijk zijn
+- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` gelijk zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_3_cables_3_fasen.svg)
 
-- Mof B met 4 verbonden kabels C, D, E en F waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L3` zijn  
+- Mof `B` met 4 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L3` zijn  
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_4_cables.svg)
 
-- Mof B met 5 verbonden kabels C, D, E, F en G waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2`, `L3` en `L3` zijn  
+- Mof `B` met 5 verbonden kabels `C`, `D`, `E`, `F` en `G` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2`, `L3` en `L3` zijn  
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_5_cables.svg)
 
 
 ### Negatief
 
-- Mof B met 2 verbonden kabels C en D waarvan de `FaseAanduiding` `N` is
-- Mof B met 2 verbonden kabels C en D waarvan de `FaseAanduiding` niet gelijk zijn
+- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` `N` is
+- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` niet gelijk zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_2_cables.svg)
 
-- Mof B met 3 verbonden kabels C, D en E waarvan de `FaseAanduiding` `N` is
-- Mof B met 3 verbonden kabels C, D en E waarvan de `FaseAanduiding` niet gelijk zijn
+- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` `N` is
+- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` niet gelijk zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_3_cables.svg)
 
-- Mof B met 4 verbonden kabels C, D, E en F waarvan de `FaseAanduiding` `N` is
-- Mof B met 2 verbonden kabels C, D, E en F waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L1` zijn
+- Mof `B` met 4 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` `N` is
+- Mof `B` met 2 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L1` zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_4_cables.svg)
 
@@ -213,53 +213,53 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Mof B met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 1 verbonden kabel C
+- Mof `B` met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 1 verbonden kabel `C`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_eind_geaard.svg)
 
-- Mof B met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 2 verbonden kabels C en D
+- Mof `B` met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 2 verbonden kabels `C` en `D`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_mantelreparatie.svg)
 
-- Mof B met functie `AFTAK SPLITSEND` met 2 verbonden kabels C en D waarvan de `Status` respectievelijk `BESTAAND` en `NIEUW` zijn
+- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` respectievelijk `BESTAAND` en `NIEUW` zijn
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_aftak_existing_cable.svg)
 
-- Mof B met functie `AFTAK SPLITSEND` met 3 verbonden kabels C en D waarvan de `Status` `NIEUW` is
+- Mof `B` met functie `AFTAK SPLITSEND` met 3 verbonden kabels `C` en `D` waarvan de `Status` `NIEUW` is
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_aftak.svg)
 
-- Mof B met functie `3FASE 3x1FASE` met 4 verbonden kabels C, D, E en F
+- Mof `B` met functie `3FASE 3x1FASE` met 4 verbonden kabels `C`, `D`, `E` en `F`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_3fase_3x1fase.svg)
 
-- Eaardmof B verbonden met Eaarddraad C
+- Eaardmof `B` verbonden met Eaarddraad `C`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/eaardmof.svg)
 
 ### Negatief
 
-- Mof B met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 2 verbonden kabel C en D
+- Mof `B` met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 2 verbonden kabel `C` en `D`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_eind_geaard.svg)
 
-- Mof B met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 1 verbonden kabels C
+- Mof `B` met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 1 verbonden kabels `C`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_mantelreparatie.svg)
 
-- Mof B met functie `AFTAK SPLITSEND` met 2 verbonden kabels C en D waarvan de `Status` `BESTAAND` is
+- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` `BESTAAND` is
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_aftak_existing_cable.svg)
 
-- Mof B met functie `AFTAK SPLITSEND` met 2 verbonden kabels C en D waarvan de `Status` `NIEUW` is
+- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` `NIEUW` is
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_aftak.svg)
 
-- Mof B met functie `3FASE 3x1FASE` met 3 verbonden kabels C, D en E
+- Mof `B` met functie `3FASE 3x1FASE` met 3 verbonden kabels `C`, `D` en `E`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_3fase_3x1fase.svg)
 
-- Eaardmof B zonder verbonden Eaardraad
+- Eaardmof `B` zonder verbonden Eaardraad
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/eaardmof.svg)
 
@@ -267,41 +267,41 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Mantelbuis B (bestaand uit 1 segment) waarvan inhoud C exact op de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` exact op de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/single_line.svg)
 
-- Mantelbuis B (bestaand uit 1 segment) waarvan inhoud C binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/single_line_offset.svg)
 
-- Mantelbuis B (bestaand uit meerdere segmenten) waarvan inhoud C exact op de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` exact op de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line.svg)
 
-- Mantelbuis B (bestaand uit meerdere segmenten) waarvan inhoud C binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line_offset.svg)
 
-- Mantelbuis B (in U-bocht) waarvan inhoud C exact op de mantelbuis ligt
+- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` exact op de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn.svg)
 
-- Mantelbuis B (in U-bocht) waarvan inhoud C binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn_offset.svg)
 
 ### Negatief
 
-- Mantelbuis B (bestaand uit 1 segment) waarvan inhoud C niet geheel binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/single_line.svg)
 
-- Mantelbuis B (bestaand uit meerdere segmenten) waarvan inhoud C niet geheel binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/multi_line.svg)
 
-- Mantelbuis B (in U-bocht) waarvan inhoud C niet geheel binnen 1m van de mantelbuis ligt
+- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/u_turn.svg)
 
@@ -309,12 +309,12 @@ In de voorbeelden hieronder is vlak A (met de gestreepte omlijning) het projectv
 
 ### Positief
 
-- Mof B verbonden met kabel C, beide met hetzelfde `Verbindingnummer`
+- Mof `B` verbonden met kabel `C`, beide met hetzelfde `Verbindingnummer`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.39/passing/msmof.svg)
 
 ### Negatief
 
-- Mof B verbonden met kabel C, met elk een ander `Verbindingnummer`
+- Mof `B` verbonden met kabel `C`, met elk een ander `Verbindingnummer`
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.39/passing/msmof.svg)
