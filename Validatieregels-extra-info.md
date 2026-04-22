@@ -4,6 +4,8 @@ Hieronder volgt een overzicht van alle validatieregels met geometrische testdata
 
 Per regel bestaan positieve en negatieve situaties (wanneer de validatie respectievelijk moet slagen en falen).
 
+Om te begrijpen hoe de overige inhoudelijke validaties werken, kan het beste gebruik worden gemaakt van de [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data).
+
 ## R.3 - Geometrie binnen Projectvlak
 
 In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projectvlak.
