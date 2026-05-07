@@ -26,6 +26,10 @@ In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projec
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/passing/passing.svg)
 
+- Lijn `B` waarvan de afstand tot `A` veel minder dan 1 millimeter is
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/passing/line_barely_touching_area.svg)
+
 ### Negatief
 
 - Punt `B` volledig buiten projectvlak
@@ -269,7 +273,7 @@ In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projec
 
 ### Positief
 
-- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` exact op de mantelbuis ligt
+- Mantelbuis `C` (bestaand uit 1 segment) waarvan inhoud `B` exact op de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/single_line.svg)
 
@@ -281,17 +285,29 @@ In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projec
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line.svg)
 
-- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
+- Mantelbuis `C` (bestaand uit meerdere segmenten) waarvan inhoud `B` binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line_offset.svg)
 
-- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` exact op de mantelbuis ligt
+- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` exact op de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn.svg)
 
-- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
+- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn_offset.svg)
+
+- Mantelbuis `C` waarvan inhoud `B` zeer veel coördinated bevat, waaronder sequentieel hetzelfde coordinaat
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/complex.svg)
+
+- Mantelbuis `C` waarvan inhoud `B` op exact hetzelfde punt eindigt
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/ends_at_same_position.svg)
+
+- Mantelbuis `C` waarvan inhoud `B` exact dezelfde coödinaten heeft
+
+![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/exact_same_position.svg)
 
 ### Negatief
 
@@ -299,11 +315,11 @@ In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projec
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/single_line.svg)
 
-- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
+- Mantelbuis `C` (bestaand uit meerdere segmenten) waarvan inhoud `B` niet geheel binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/multi_line.svg)
 
-- Mantelbuis `B` (in U-bocht) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
+- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` niet geheel binnen 1m van de mantelbuis ligt
 
 ![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/u_turn.svg)
 
