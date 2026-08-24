@@ -1,10 +1,18 @@
+# Waarschuwing omtrent het gebruik van de testdata
+
+Om te begrijpen hoe de inhoudelijke validaties werken, kan het beste gebruik worden gemaakt van de [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze bevatten concrete voorbeelden per regelnummer wanneer de betreffende validatieregel moet slagen/falen. 
+
+De data in de testbestanden zijn bewust zo beperkt mogelijk gehouden zodat ieder regel als losse unit getest kan worden. De testbestand bevatten dan ook enkel de NLCS++ velden die broodnodig zijn voor iedere testcase, terwijl wel nog voldaan wordt aan de eisen van de NLCS++ XSD's. Als gevolg hiervan behoren de meeste testbestanden tot geen enkele [scope](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#Bestaande%20Situatie).
+
+Bij het voorbereiden van de [releases](https://github.com/mijnaansluiting/Inhoudelijke-validaties/releases) wordt er aan elke regel een scope-check toegevoegd, waardoor elke validatieregel enkel worden afgetrapt op objecten die binnen de scope van het bestand vallen.
+
+***
+
 # Visualisatie testdata
 
 Hieronder volgt een overzicht van alle validatieregels met geometrische testdata. Doormiddel van visualisaties van de testdata is het gemakkelijker te begrijpen hoe, waarmee, en waarop er exact getest wordt. Deze afbeeldingen zijn direct uit de actuele testdata gegenereerd.
 
 Per regel bestaan positieve en negatieve situaties (wanneer de validatie respectievelijk moet slagen en falen).
-
-Om te begrijpen hoe de overige inhoudelijke validaties werken, kan het beste gebruik worden gemaakt van de [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data).
 
 ## R.3 - Geometrie binnen Projectvlak
 
