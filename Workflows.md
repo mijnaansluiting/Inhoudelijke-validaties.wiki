@@ -1,3 +1,5 @@
+Alle scripts worden voor alle beschikbare versies gerund.
+ 
 # [Doc Validation CI](https://github.com/mijnaansluiting/Inhoudelijke-validaties/actions/workflows/DocValidation.yml)
 
 ## Trigger
