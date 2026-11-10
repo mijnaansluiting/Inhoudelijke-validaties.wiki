@@ -12,10 +12,10 @@ Download de [meest recente release](https://github.com/mijnaansluiting/Inhoudeli
 ```console
 dist
 ├───configuration
-├───doc
 ├───localization
-└───src
-    ├───base
+└───vxx.x
+    ├───doc
+    ├───rules
     └───xsl_functions
         ├───geometry_functions
         ├───global_functions
@@ -34,7 +34,7 @@ Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hier
 Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
 ```console
-java -jar saxon-he.jar -xsl:src/base/v12.xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
+java -jar saxon-he.jar -xsl:vxx.x/rules/transpiled_phases/main_scope_checks/xsl -s:path/to/nlcspp.xml -o:path/to/nlcspp_report.svrl.xml
 ```
 
 ## 4. **Verwerk validatierapport**
