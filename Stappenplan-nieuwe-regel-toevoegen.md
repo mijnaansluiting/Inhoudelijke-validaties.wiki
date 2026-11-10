@@ -1,6 +1,7 @@
+**Let op: Deze pagina gebruikt herhaaldelijk `vxx.x` als folder root. Hiermee wordt een beschikbare versie bedoeld, zoals `v12.1`**
 # 1. Voeg regel toe aan documentatie
 
-In `doc/NLCSValidatieRegels.xml`, voeg de validatieregel en benodigde informatie toe:
+In `vxx.x/doc/NLCSValidatieRegels.xml`, voeg de validatieregel en benodigde informatie toe:
 
 ```xml
 <validatieRegel nummer="R.13" naam="Verplichte kenmerken MSoverdrachtspunt">
@@ -34,7 +35,7 @@ Definieer vervolgens binnen welke scope(s) de regel gevalideerd moet worden en w
 
 ## 2.1 Abstract pattern
 
-Implementeer de regel als een Schematron abstract pattern in `validation_schemas/abstract_patterns/v12/[regelsoort]/[regelnaam].sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
+Implementeer de regel als een Schematron abstract pattern in `vxx.x/validation_schemas/abstract_patterns/[regelsoort]/[regelnaam].sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
 - De regel moet abstract zijn (`abstract="true"`)
 - Geeft de properties die van belang zijn voor het validatierapport mee. Zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie#4-verwerk-validatierapport) voor de mogelijke waarden
 - Gebruik messages (in `localization/messages.xml`) om lokalisatie van de validatieberichten toe te passen. Maak hiervoor gebruik van `ma:get-translation('message-id')` of `ma:get-translation-and-replace-placeholders('message-id', ['Foo', 'Bar'])`. 
@@ -54,7 +55,7 @@ Implementeer de regel als een Schematron abstract pattern in `validation_schemas
 
 ## 2.2 Pattern
 
-Maak `validation_schemas/patterns/v12/[regelnummer].sch` aan, die het zojuist gecreëerde abstract pattern implementeert. Hierbij is het belangrijk om rekening te houden met het volgende:
+Maak `vxx.x/validation_schemas/patterns/v12/[regelnummer].sch` aan, die het zojuist gecreëerde abstract pattern implementeert. Hierbij is het belangrijk om rekening te houden met het volgende:
 - Om het abstract pattern correct te implementeren moet het `is-a` attribuut overeenkomen met het `id` van het abstract pattern
 - Zorg ervoor dat voor elke waarde van `properties` in het abstract pattern een parameter wordt gezet
 
@@ -73,7 +74,7 @@ Maak `validation_schemas/patterns/v12/[regelnummer].sch` aan, die het zojuist ge
 
 ## 2.3 Phase en include
 
-Voeg de phase toe aan het Schematron basisbestand in `validation_schemas/base/v12.sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
+Voeg de phase toe aan het Schematron basisbestand in `vxx.x/validation_schemas/main.sch`. Hierbij is het belangrijk om rekening te houden met het volgende:
 - Het attributen `id` (van phase) en `pattern` (van active) moeten overeenkomen met het `id` van de pattern
 
 ```xml
@@ -85,16 +86,16 @@ Voeg de phase toe aan het Schematron basisbestand in `validation_schemas/base/v1
 Zorg er daarnaast voor de referenties naar het pattern en abstract pattern aanwezig zijn.
 
 ```xml
-<include href="../patterns/v12/R.13.sch"/>
+<include href="patterns/R.13.sch"/>
 
-<include href="../abstract_patterns/v12/verplichte_waarde/verplichte_kenmerken_msoverdrachtspunt.sch"/>
+<include href="../../vxx.x/abstract_patterns/verplichte_waarde/verplichte_kenmerken_msoverdrachtspunt.sch"/>
 ```
-
+**Let op: Refereer altijd relatief naar het bestand wat geïmporteerd moet worden. Dit is nodig voor de CI/CD en zorgt voor een duidelijk versieoverzicht per regel/bestand.**
 # 3. Testdata toevoegen
 
 ## 3.1 Slagende tests
 
-Creëer de map `templates/v12/[regelnummer]/passing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
+Creëer de map `vxx.x/test/rule_validation_data/[regelnummer]/passing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
 - De testdata moet slagend zijn; aan alle eisen van de betreffende regel moet worden voldaan
 - Probeer zo veel mogelijk edge cases te testen
 - Het is niet vereist om de testdata op te splitsen in losse bestanden
@@ -103,7 +104,7 @@ Creëer de map `templates/v12/[regelnummer]/passing`, en voeg hieraan XML bestan
 
 ## 3.2 Falende tests
 
-Creëer de map `templates/v12/[regelnummer]/failing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
+Creëer de map `vxx.x/test/rule_validation_data/[regelnummer]/failing`, en voeg hieraan XML bestanden toe om te valideren. Hierbij is het belangrijk om rekening te houden met het volgende:
 - De testdata moet falend zijn
 - Probeer zo veel mogelijk edge cases te testen
 - Het is van belang om de testdata op te splitsen in losse bestanden per edge case om te isoleren of en waar mislukte tests plaatsvinden
@@ -126,12 +127,12 @@ Voer vervolgens deze commando's uit om test lokaal uit te voeren:
 
 ```console
 # Transpileer Schematron naar XSL 
-java -jar saxon-he.jar -xsl:wrappers/transpile_phase_wrapper.xsl -s:validation_schemas/base/v12.sch -o:validation_schemas/base/v12.xsl phase=R.13
+java -jar saxon-he.jar -xsl:wrappers/transpile_phase_wrapper.xsl -s:vxx.x/validation_schemas/main.sch -o:vxx.x/validation_schemas/main.xsl phase=R.13
 
 # Genereer validatierapport
-java -jar saxon-he.jar -xsl:validation_schemas/base/v12.xsl -s:templates/v12/R.13/passing/passing.xml -o:R.13.svrl.xml
+java -jar saxon-he.jar -xsl:vxx.x/validation_schemas/main.xsl -s:vxx.x/test/rule_validation_data/R.13/passing/passing.xml -o:R.13.svrl.xml
 # Of
-java -jar saxon-he.jar -xsl:validation_schemas/base/v12.xsl -s:templates/v12/R.13/failing/failing.xml -o:R.13.svrl.xml
+java -jar saxon-he.jar -xsl:vxx.x/validation_schemas/main.xsl -s:vxx.x/test/rule_validation_data/R.13/failing/failing.xml -o:R.13.svrl.xml
 ``` 
 
 Hiermee wordt het validatierapport `R.13.svrl.xml` genereerd. Zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie#4-verwerk-validatierapport) voor meer details over het validatierapport.
@@ -141,9 +142,9 @@ Hiermee wordt het validatierapport `R.13.svrl.xml` genereerd. Zie [hier](https:/
 Download de [SchXslt CLI](https://codeberg.org/SchXslt/schxslt/src/branch/main#command-line), plaats deze in de root van de repository en voer het volgende commando uit:
 
 ```console
-java -jar schxslt-cli.jar -s validation_schemas/base/v12.sch -d templates/v12/R.13/passing/passing.xml -p R.13 -v
+java -jar schxslt-cli.jar -s vxx.x/validation_schemas/base/main.sch -d vxx.x/test/rule_validation_data/R.13/passing/passing.xml -p R.13 -v
 # Of
-java -jar schxslt-cli.jar -s validation_schemas/base/v12.sch -d templates/v12/R.13/failing/failing.xml -p R.13 -v
+java -jar schxslt-cli.jar -s vxx.x/validation_schemas/main.sch -d vxx.x/test/rule_validation_data/R.13/failing/failing.xml -p R.13 -v
 ```
 
 Het validatierapport wordt geprint in de terminal, beginnend met `[valid]` of `[invalid]`.
