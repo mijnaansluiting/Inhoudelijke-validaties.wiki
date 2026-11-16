@@ -2,7 +2,7 @@
 
 **Let op: Een 'nieuwe' versie is een delta op basis van vorige versies. Een regel die niet wordt aangepast ten opzichte van een vorige versie hoeft niet opnieuw in een versie.**
 # 1. Voeg versie toe aan XML register
-In `configuration/versions.xml`, voeg de versie toe aan de registry.
+In `configuration/versions.xml`, voeg de versie toe aan de registry. Dit telt gelijk als manifest van de beschikbare versies
 ```xml
 <version id="vxx.x"/>
 ```
