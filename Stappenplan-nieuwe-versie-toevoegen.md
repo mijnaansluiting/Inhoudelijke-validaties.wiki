@@ -38,3 +38,30 @@ scripts/generate_and_compare_htmls.sh vxx.x
 scripts/generate_and_compare_svgs.sh vxx.x
 ```
 Hierbij is `vxx.x` de nieuwe versie.
+
+# 5. Maak een release
+Hiervoor wordt het GitHub tag systeem gebruikt. Run het volgende in Git:
+
+```
+git checkout main && git pull
+git tag vxxxx.x
+git push origin vxxxx.x
+```
+   - Apart Versienummer (los van NLCS++): vYYYY.N.P
+      - Bijvoorbeeld v2026.2.0 of v2026.2.3
+      - Niet herleidbaar naar NLCS++
+   - YYYY increase wanneer bij de eerste N-release die in een nieuw kalenderjaar wordt uitgebracht; N begint dan weer bij 1
+   - Inhoudelijke validaties ondersteunen meerdere NLCS++ versies, welke herleidbaar zijn in een manifest o.i.d.
+      - 1 softwarepackage bevordert hergebruik.
+   - NLCSppValidatieRegels.xml - Aangeven per regel en scope op welke NLCS++ versies deze betrekking hebben.
+   - Soorten changes i.r.t. versienummer:
+      - Aanpassing Validatieregel - Increase N
+      - Bugfix Validatieregel - Increase P
+      - Ernst aanpassing Validatieregel - Increase P/N (discussie
+      - Nieuwe validatieregel - Increase N
+      - Verwijderen validatieregel - Increase N
+      - Nieuwe scope --> Increase N
+      - Aanpassing scope (regel/wel of niet) - Increase N
+      - Verwijderen scope --> Increase N
+      - Ondersteuning nieuwe versie NLCS++ - Increase N
+      - Verwijdering ondersteuning oude versie NLCS++ - Increase N
