@@ -1,4 +1,5 @@
 **Let op: Alleen versies die gepubliceerd zijn op [het repository van NLCS++](https://github.com/mijnaansluiting/NLCSpp) kunnen worden aangemaakt, mocht de versie niet bestaan faalt de hele pipeline.**
+**Let op: Een 'nieuwe' versie is een delta op basis van vorige versies. Een regel die niet wordt aangepast ten opzichte van een vorige versie hoeft niet opnieuw in een versie.**
 # 1. Voeg versie toe aan XML register
 In `configuration/versions.xml`, voeg de versie toe aan de registry.
 ```xml
@@ -6,7 +7,7 @@ In `configuration/versions.xml`, voeg de versie toe aan de registry.
 ```
 
 # 2. Maak de folder
-Hiervoor kan een duplicaat gemaakt worden van een al bestaande versie. De structuur blijft hetzelfde.
+Hiervoor kan een duplicaat gemaakt worden van een al bestaande versie. De structuur blijft hetzelfde. De contents kunnen verwijderd worden, het gaat hier alleen om de structuur.
 
 # 3. Implementeer de versie
 Met meerdere versies is de structuur lichtelijk aangepast, 1 versie bestaat uit de volgende subfolders:
