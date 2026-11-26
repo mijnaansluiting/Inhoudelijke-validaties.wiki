@@ -21,3 +21,26 @@ Op de pagina [_Toepassen Inhoudelijk Validatie_](https://github.com/mijnaansluit
 ## Testbestanden
 
 Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars extra context bieden bij het integreren van de software in hun oplossing. Extra informatie over de testbestanden, waaronder visualisaties van de testdata, zijn op de pagina [_Validatieregels extra info_](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Validatieregels-extra-info) te vinden. 
+
+## Uitleg versiebenaming en manifest
+In `configuration/versions.xml` staan de NLCS++ versies die support worden door de Inhoudelijke Validatie software. Bij de release van een nieuwe NLCS++ versie moet deze toegevoegd worden aan dit manifest
+
+De versienummering van deze software volgt het volgende patroon:
+Apart Versienummer (los van NLCS++): vYYYY.N.P
+Bijvoorbeeld v2026.2.0 of v2026.2.3
+Niet herleidbaar naar NLCS++
+YYYY increase wanneer bij de eerste N-release die in een nieuw kalenderjaar wordt uitgebracht; N begint dan weer bij 1
+Inhoudelijke validaties ondersteunen meerdere NLCS++ versies, welke herleidbaar zijn in een manifest o.i.d.
+1 softwarepackage bevordert hergebruik.
+NLCSppValidatieRegels.xml - Aangeven per regel en scope op welke NLCS++ versies deze betrekking hebben.
+Soorten changes i.r.t. versienummer:
+Aanpassing Validatieregel - Increase N
+Bugfix Validatieregel - Increase P
+Ernst aanpassing Validatieregel - Increase P/N (discussie
+Nieuwe validatieregel - Increase N
+Verwijderen validatieregel - Increase N
+Nieuwe scope --> Increase N
+Aanpassing scope (regel/wel of niet) - Increase N
+Verwijderen scope --> Increase N
+Ondersteuning nieuwe versie NLCS++ - Increase N
+Verwijdering ondersteuning oude versie NLCS++ - Increase N
