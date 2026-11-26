@@ -2,7 +2,7 @@
 
 **Let op: Een 'nieuwe' versie is een delta op basis van vorige versies. Een regel die niet wordt aangepast ten opzichte van een vorige versie hoeft niet opnieuw in een versie.**
 # 1. Voeg versie toe aan XML register
-In `configuration/versions.xml`, voeg de versie toe aan de registry. Dit telt gelijk als manifest van de beschikbare versies
+In `configuration/versions.xml`, voeg de versie toe aan de registry. Dit telt gelijk als manifest van de beschikbare versies, zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki#uitleg-versiebenaming-en-manifest) voor meer info over het manifest
 ```xml
 <version id="vxx.x"/>
 ```
@@ -47,21 +47,3 @@ git checkout main && git pull
 git tag vxxxx.x
 git push origin vxxxx.x
 ```
-   - Apart Versienummer (los van NLCS++): vYYYY.N.P
-      - Bijvoorbeeld v2026.2.0 of v2026.2.3
-      - Niet herleidbaar naar NLCS++
-   - YYYY increase wanneer bij de eerste N-release die in een nieuw kalenderjaar wordt uitgebracht; N begint dan weer bij 1
-   - Inhoudelijke validaties ondersteunen meerdere NLCS++ versies, welke herleidbaar zijn in een manifest o.i.d.
-      - 1 softwarepackage bevordert hergebruik.
-   - NLCSppValidatieRegels.xml - Aangeven per regel en scope op welke NLCS++ versies deze betrekking hebben.
-   - Soorten changes i.r.t. versienummer:
-      - Aanpassing Validatieregel - Increase N
-      - Bugfix Validatieregel - Increase P
-      - Ernst aanpassing Validatieregel - Increase P/N (discussie
-      - Nieuwe validatieregel - Increase N
-      - Verwijderen validatieregel - Increase N
-      - Nieuwe scope --> Increase N
-      - Aanpassing scope (regel/wel of niet) - Increase N
-      - Verwijderen scope --> Increase N
-      - Ondersteuning nieuwe versie NLCS++ - Increase N
-      - Verwijdering ondersteuning oude versie NLCS++ - Increase N
