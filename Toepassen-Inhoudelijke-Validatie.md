@@ -30,7 +30,7 @@ Pas `configuration/user_config.xml` aan, de volgende eigenschappen zijn beschikb
 
 ## 3. **Valideer NLCS++ bestand**
 
-Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `src/base/v[VERSIENUMMER].xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
+Gebruik een XSLT 2.0+ processor om een NLCS++ bestand te valideren. Gebruik hiervoor `dist/vxx.x/rules/transpiled_phases/main_scope_checks.xsl` in combinatie met de NLCS++ XML. De output maakt gebruik van de Schematron Validation Report Language (`.svrl.xml`). 
 
 Hieronder een voorbeeld van valideren met [Saxon-HE](https://github.com/Saxonica/Saxon-HE):
 
