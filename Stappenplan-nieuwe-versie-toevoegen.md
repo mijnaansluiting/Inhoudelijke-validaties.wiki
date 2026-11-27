@@ -4,7 +4,7 @@
 > [!NOTE]
 > Een 'nieuwe' versie is een delta op basis van vorige versies. Een regel die niet wordt aangepast ten opzichte van een vorige versie hoeft niet gekopieerd te worden naar de versie.
 
-# 1. Voeg ondersteunde NLCS++ Netbeheer versie toe aan XML register
+# 1. Voeg ondersteunde NLCS++ Netbeheer versie toe aan manifest
 In `configuration/versions.xml`, voeg de versie toe aan de registry. Dit telt gelijk als manifest van de ondersteunde NLCS++ Netbeheer versies, zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki#uitleg-versiebenaming-en-manifest) voor meer info over het manifest
 ```xml
 <version id="vxx.x"/>
