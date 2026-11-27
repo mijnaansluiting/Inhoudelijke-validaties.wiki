@@ -1,4 +1,6 @@
-**Let op: Deze pagina gebruikt herhaaldelijk `vxx.x` als folder root. Hiermee wordt een beschikbare versie bedoeld, zoals `v12.1`**
+> [!IMPORTANT]
+> Deze pagina gebruikt herhaaldelijk `vxx.x` als folder root. Hiermee wordt een beschikbare versie bedoeld, zoals `v12.1`.
+
 # 1. Voeg regel toe aan documentatie
 
 In `vxx.x/doc/NLCSValidatieRegels.xml`, voeg de validatieregel en benodigde informatie toe:
