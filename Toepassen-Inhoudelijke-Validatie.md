@@ -175,7 +175,7 @@ _* Met uitzondering voor regels van soort Bestand ([R.1](https://mijnaansluiting
 
 Hieronder zijn een aantal voorbeelden van gedeeltelijke NLCS++ validatiebestanden en de corresponderende rapportage te vinden.
 
-## 1. Voorbeeld: `overlap-point`
+## Voorbeeld: `overlap-point`
 
 Regels die controleren of verbonden objecten bij elkaar passen, zoals [R.22](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.22) en [R.23](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.23), geven een `overlap-point` mee. Dit is de `Geometry` van de mof(fen) waar de verbonden kabels elkaar raken, zodat de locatie van het probleem direct te vinden is.
 
@@ -278,7 +278,7 @@ Dit levert het volgende op in het rapport. De `geometries` bevat de geometrie va
 </svrl:failed-assert>
 ```
 
-## 2. Voorbeeld: `missing-attributes`
+## Voorbeeld: `missing-attributes`
 
 Regels van soort Verplichte waarde (zoals [R.10](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.10)) en [R.40](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.40) geven een `missing-attributes` mee. Alle ontbrekende of lege kenmerken van een object worden in één `svrl:failed-assert` gerapporteerd, met per kenmerk een `attribute` element.
 
