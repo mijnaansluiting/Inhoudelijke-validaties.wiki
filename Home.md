@@ -10,7 +10,7 @@ Voor het creëren van deze context bestaat er binnen de software de entiteit **S
 
 Aan een tekeningtype kunnen meerdere Scopes gekoppeld zijn. Dit geldt bijvoorbeeld voor het tekeningtype _Deelrevisie_.
 
-Definities van de verschillende scopes en validatieregels zijn per **NLCS++ Netbeheer versie** vastgelegd in NLCSValidatieRegels.xml. Deze zijn [hier](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html) in leesbare vorm terug te vinden. 
+Definities van de verschillende scopes en validatieregels zijn per **NLCS++ Netbeheer versie** vastgelegd in NLCSValidatieRegels.xml. Deze zijn [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/deployments/github-pages) per versie in leesbare vorm terug te vinden. 
 
 Dit concept, samen met de hiervoor genoemde definities, zijn verwerkt in de software van de inhoudelijke validaties. 
 
