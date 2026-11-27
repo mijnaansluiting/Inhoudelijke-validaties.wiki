@@ -13,6 +13,8 @@ In `configuration/versions.xml`, voeg de versie toe aan de registry. Dit telt ge
 # 2. Maak de folder
 Hiervoor kan een duplicaat gemaakt worden van een al bestaande versie. De structuur blijft hetzelfde. De contents kunnen verwijderd worden, het gaat hier alleen om de structuur.
 
+Als er versies in het manifest staan die geen folder hebben, dan faalt de pipeline. Ook faalt de pipeline als er folders voor versies in staan die niet geregistreerd staan in het manifest.
+
 # 3. Implementeer de versie
 Met meerdere versies is de structuur lichtelijk aangepast, 1 versie bestaat uit de volgende subfolders:
 - `assets` is een auto-gegenereerde folder met SVG bestanden van bepaalde tests.
