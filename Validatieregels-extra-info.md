@@ -1,6 +1,6 @@
 # Waarschuwing omtrent het gebruik van de testdata
 
-Om te begrijpen hoe de inhoudelijke validaties werken, kan het beste gebruik worden gemaakt van de [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze bevatten concrete voorbeelden per regelnummer wanneer de betreffende validatieregel moet slagen/falen. 
+Om te begrijpen hoe de inhoudelijke validaties werken, kan het beste gebruik worden gemaakt van de [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/tree/develop/v12.1/test/rule_validation_data). Deze bevatten concrete voorbeelden per regelnummer wanneer de betreffende validatieregel moet slagen/falen. 
 
 De data in de testbestanden zijn bewust zo beperkt mogelijk gehouden zodat ieder regel als losse unit getest kan worden. De testbestand bevatten dan ook enkel de NLCS++ velden die broodnodig zijn voor iedere testcase, terwijl wel nog voldaan wordt aan de eisen van de NLCS++ XSD's. Als gevolg hiervan behoren de meeste testbestanden tot geen enkele [scope](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#Bestaande%20Situatie).
 
@@ -12,335 +12,302 @@ Bij het voorbereiden van de [releases](https://github.com/mijnaansluiting/Inhoud
 
 Hieronder volgt een overzicht van alle validatieregels met geometrische testdata. Doormiddel van visualisaties van de testdata is het gemakkelijker te begrijpen hoe, waarmee, en waarop er exact getest wordt. Deze afbeeldingen zijn direct uit de actuele testdata gegenereerd.
 
-Per regel bestaan positieve en negatieve situaties (wanneer de validatie respectievelijk moet slagen en falen).
+Per regel staat eerst een algemene omschrijving van wat de regel test, gevolgd door één afbeelding per unieke testsituatie. Veel testbestanden verschillen alleen in objecttype of kenmerken (bijv. `MSkabel` vs. `LSkabel`, of `Fase` `L1` vs. `L2`) en leveren dezelfde afbeelding op; die situaties zijn onder één afbeelding samengevoegd. Bij elke afbeelding staat of de validatie moet slagen (✅) of falen (❌).
 
-## R.3 - Geometrie binnen Projectvlak
+## v12.1
 
-In de voorbeelden hieronder is vlak `A` (met de gestreepte omlijning) het projectvlak.
+### R.3 - Geometrie binnen Projectvlak
 
-### Positief
+Iedere geometrie (punt, lijn of vlak) moet interactie hebben met het projectvlak van de `AprojectReferentie`: volledig erbinnen, op de rand, of er doorheen lopend. Alleen objecten die volledig buiten het projectvlak liggen falen. In de voorbeelden is vlak `A` (gestreepte omlijning) het projectvlak.
 
-- Punt `B` volledig binnen projectvlak
-- Punt `C` exact op rand van projectvlak
-- Lijn `D` volledig binnen projectvlak
-- Lijn `E` met één punt volledig binnen en één punt volledig buiten projectvlak
-- Lijn `F` met punten volledig buiten maar ribbe binnen projectvlak
-- Lijn `G` met één punt buiten en één punt exact op rand projectvlak 
-- Lijn `H` met een ribbe exact op ribbe van projectvlak maar ook punten buiten projectvlak
-- Vlak `I` volledig binnen projectvlak
-- Vlak `J` waarvan alle punten binnen het projectvlak liggen maar een ribbe buiten het projectvlak valt
-- Vlak `K` waarvan alle punten buiten het projectvlak liggen maar een ribbe binnen het projectvlak valt
-- Vlak `L` sluit projectvlak volledig in
+![R.3/passing/passing](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/passing/passing.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/passing/passing.svg)
+- ✅ Punten, lijnen en vlakken die binnen het projectvlak liggen, de rand raken, het projectvlak kruisen of het projectvlak volledig omsluiten
 
-- Lijn `B` waarvan de afstand tot `A` veel minder dan 1 millimeter is
+![R.3/passing/line_barely_touching_area](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/passing/line_barely_touching_area.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/passing/line_barely_touching_area.svg)
+- ✅ Lijn die het projectvlak op minder dan 1 millimeter nadert
 
-### Negatief
+![R.3/failing/msmof_point_outside](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/failing/msmof_point_outside.svg)
 
-- Punt `B` volledig buiten projectvlak
+- ❌ Punt volledig buiten het projectvlak
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msmof_point_outside.svg)
+![R.3/failing/msmof_point_outside_in_concave_area](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/failing/msmof_point_outside_in_concave_area.svg)
 
-- Punt `B` volledig buiten projectvlak in concave deel van polygon
+- ❌ Punt buiten het projectvlak, in het concave deel van de polygoon
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msmof_point_outside_in_concave_area.svg)
+![R.3/failing/mskabel_line_fully_outside](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/failing/mskabel_line_fully_outside.svg)
 
-- Lijn `B` volledig buiten projectvlak
+- ❌ Lijn volledig buiten het projectvlak
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/mskabel_line_fully_outside.svg)
+![R.3/failing/msstation_area_fully_outside](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.3/failing/msstation_area_fully_outside.svg)
 
-- Vlak `B` volledig buiten projectvlak 
+- ❌ Vlak volledig buiten het projectvlak
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.3/failing/msstation_area_fully_outside.svg)
+### R.4 - Lijn geometrie
 
-## R.4 - Lijn geometrie
+Lijnen en de omtrek van vlakken moeten voldoen aan de inmeeteisen: ieder segment tussen twee opeenvolgende punten is minimaal 10 cm en maximaal 50 m lang. Bij lijnen mag de hoek tussen twee opeenvolgende segmenten daarnaast niet groter zijn dan 45 graden. Voor objecten binnen 1 meter van een Aaanlegtechniek wordt de segmentlengte door [R.43](#r43---lijn-geometrie-voor-aanlegtechnieken-en-nabije-objecten) gecontroleerd.
 
-### Positief
+![R.4/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/passing/mskabel.svg)
 
-- Lijn `B` waarvan het linkersegment net minder dan 50m en rechtersegment net meer dan 10cm lang is, met een hoek van 45 graden tussen beide segmenten 
+- ✅ Lijn met segmenten net binnen de grenzen (net minder dan 50 m, net meer dan 10 cm) en een hoek van precies 45 graden
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/passing/mskabel.svg)
+![R.4/passing/msstation](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/passing/msstation.svg)
 
-- Vlak `B` waarvan het meest linkse segment net minder dan 50m en het meest rechtse segment net meer dan 10cm lang is
+- ✅ Vlak waarvan de segmenten net binnen de grenzen vallen
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/passing/msstation.svg)
+![R.4/failing/mskabel_line_too_short](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/failing/mskabel_line_too_short.svg)
 
-### Negatief
+- ❌ Lijn met een segment korter dan 10 cm
 
-- Lijn `B` met lijnsegment korter dan 10cm aan de rechterkant
+![R.4/failing/mskabel_line_too_long](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/failing/mskabel_line_too_long.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_line_too_short.svg)
+- ❌ Lijn met een segment langer dan 50 m
 
-- Lijn `B` met lijnsegment langer dan 50m aan de rechterkant
+![R.4/failing/mskabel_angle_too_steep](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/failing/mskabel_angle_too_steep.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_line_too_long.svg)
+- ❌ Lijn met een hoek van meer dan 45 graden tussen twee segmenten
 
-- Lijn `B` met hoek van meer dan 45 graden tussen lijnsegmenten
+![R.4/failing/msstation_line_too_short](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/failing/msstation_line_too_short.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/mskabel_angle_too_steep.svg)
+- ❌ Vlak met een segment korter dan 10 cm
 
-- Lijn `B` met lijnsegmenten korter dan 10cm
+![R.4/failing/msstation_line_too_long](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.4/failing/msstation_line_too_long.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/msstation_line_too_short.svg)
+- ❌ Vlak met een segment langer dan 50 m
 
-- Lijn `B` met lijnsegment langer dan 50m
+### R.20 - Topologie punt objecten Elec
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.4/failing/msstation_line_too_long.svg)
+Puntobjecten van Elec (moffen en overdrachtspunten) mogen niet zweven, maar moeten op een kabel van het juiste netvlak liggen: MS-punten op een `MSkabel`, LS-punten en `Eaardmof` op een `LSkabel`. Het punt mag op een uiteinde, een knik of midden op een segment van de kabel liggen.
 
-## R.20 - Topologie punt objecten Elec
+![R.20/passing/msmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.20/passing/msmof.svg)
 
-### Positief
+- ✅ Punten op een uiteinde, een knik en midden op een segment van een kabel van het juiste netvlak
 
-- Mof `C` aan een uiteinde van kabel `B`
-- Mof `D` op een knik van kabel `B`
-- Mof `E` midden op een segment van kabel `B`
+![R.20/failing/msmof_disconnected](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.20/failing/msmof_disconnected.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/passing/msmof.svg)
+- ❌ Punt dat niet op een kabel ligt
 
-### Negatief
+![R.20/failing/msmof_connected_to_lskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.20/failing/msmof_connected_to_lskabel.svg)
 
-- Mof `C` niet verbonden aan een kabel
+- ❌ Punt dat op een kabel van een ander netvlak ligt
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/failing/msmof_disconnected.svg)
+### R.21 - Geldig eindpunt kabel
 
-- Mof `C` verbonden met kabel `B` van een ander netvlak
+Beide uiteinden van een kabel moeten verbonden zijn met een object dat voor dat kabeltype een geldig eindpunt is (bijv. een mof, overdrachtspunt, `MSstation` of `LSkast`). Kabels met `Bedrijfstoestand` `VERLATEN` en uiteinden buiten het projectvlak worden niet gecontroleerd.
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.20/failing/msmof_connected_to_lskabel.svg)
+![R.21/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/mskabel.svg)
 
-## R.21 - Geldig eindpunt kabel
+- ✅ `MSkabel`s met uiteinden op een overdrachtspunt, een mof en een station
 
-### Positief
+![R.21/passing/lskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/lskabel.svg)
 
-- MSkabel `B` met uiteinden verbonden met MSoverdrachtspunt `D` en MSmof `E`
-- MSkabel `C` met uiteinden verbonden met MSmof `E` en MSstation `F`
+- ✅ `LSkabel`s met uiteinden op overdrachtspunten, een mof, een station en een kast
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel.svg)
+![R.21/passing/eaarddraad](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/eaarddraad.svg)
 
-- LSkabel `B` met uiteinden verbonden met LSoverdrachtspunt `E` en LSmof `F`
-- LSkabel `C` met uiteinden verbonden met LSmof `F` en OVLoverdrachtspunt `G`
-- LSkabel `D` met uiteinden verbonden met MSstation `H` en LSkast `I`
+- ✅ `Eaarddraad`en met uiteinden op moffen, een aardpen, een station en een kast
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/lskabel.svg)
+![R.21/passing/mskabel_disconnected_but_verlaten](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/mskabel_disconnected_but_verlaten.svg)
 
-- Eaarddraad `B` met uiteinden verbonden met MSmof `F` en LSmof `G`
-- Eaarddraad `C` met uiteinden verbonden met LSmof `G` en Eaardmof `H`
-- Eaarddraad `D` met uiteinden verbonden met Eaardpen `I` en MSstation `J`
-- Eaarddraad `E` met uiteinden verbonden met LSkast `K` en MSstation `L`
+- ✅ Kabel met onverbonden uiteinden, maar met `Bedrijfstoestand` `VERLATEN`
+- ❌ Kabel met onverbonden uiteinden
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/eaarddraad.svg)
+![R.21/passing/mskabel_disconnected_but_outside_of_area](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/mskabel_disconnected_but_outside_of_area.svg)
 
-- Kabel `B` met onverbonden uiteinden maar met `Bedrijfstoestand` VERLATEN
+- ✅ Kabel met onverbonden uiteinden die buiten het projectvlak liggen
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel_disconnected_but_verlaten.svg)
+![R.21/failing/mskabel_one_end_disconnected](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/failing/mskabel_one_end_disconnected.svg)
 
-- Kabel `B` met onverbonden uiteinden maar liggend buiten projectvlak `A`
+- ❌ Kabel met één geldig en één onverbonden uiteinde
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/passing/mskabel_disconnected_but_outside_of_area.svg)
+### R.22 - Kabels zelfde Netvlak
 
-### Negatief
+Kabels die via een mof met elkaar verbonden zijn moeten van hetzelfde netvlak zijn: een `MSkabel` mag via een `MSmof` alleen met een andere `MSkabel` verbonden zijn, en een `LSkabel` via een `LSmof` alleen met een andere `LSkabel`.
 
-- Kabel `B` met beide uiteinden onverbonden
+![R.22/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.22/passing/mskabel.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/failing/mskabel_both_ends_disconnected.svg)
+- ✅ Twee kabels en een mof van hetzelfde netvlak
+- ❌ Twee kabels via een mof verbonden, waarbij één kabel van een ander netvlak is (LS, MS of HS)
 
-- Kabel `B` met 1 geldig eindpunt `C`, maar 1 eindpunt onverbonden 
+### R.23 - Verbonden kabels juiste kenmerken
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.21/failing/mskabel_one_end_disconnected.svg)
+Kabels die via een mof met elkaar verbonden zijn moeten dezelfde `Bedrijfstoestand`, `Subnettype`, `Verbindingnummer` en `Spanningsniveau` hebben. Bij een `LSmof` hangen de uitzonderingen af van de `Functie`: bij `AANSLUIT AFTAK` mogen `Subnettype` en `Spanningsniveau` verschillen, bij `COMBI LS OV` alleen `Spanningsniveau`. Een `LSkabel` aan een `LSmof` met `Functie` `AFTAK EINDMOF` moet `Subnettype` `DISTRIBUTIE` hebben.
 
-## R.22 - Kabels zelfde Netvlak
+![R.23/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/mskabel.svg)
 
-### Positief
+- ✅ Twee kabels via een mof verbonden, met gelijke kenmerken
+- ❌ Twee kabels via een mof verbonden, waarvan `Bedrijfstoestand`, `Spanningsniveau`, `Subnettype` of `Verbindingnummer` verschilt
 
-- Kabel `B`, kabel `C` en mof `D` van hetzelfde netvlak
+![R.23/passing/lskabel_aansluit_aftak](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/lskabel_aansluit_aftak.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.22/passing/mskabel.svg)
+- ✅ Twee `LSkabel`s via een `LSmof` met `Functie` `AANSLUIT AFTAK` of `COMBI LS OV`, met verschillend `Subnettype` of `Spanningsniveau` waar dat is toegestaan
+- ❌ Idem, maar met verschillende `Bedrijfstoestand` of `Verbindingnummer`, of een verschillend `Subnettype` bij `COMBI LS OV` of `VERBINDING`
 
-### Negatief
+![R.23/passing/lskabel_aansluit_aftak_and_verbinding](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/lskabel_aansluit_aftak_and_verbinding.svg)
 
-- Kabel `B` en mof `D` van zelfde netvlak, maar kabel `C` van ander netvlak
+- ✅ Kabel met aan de ene kant een `AANSLUIT AFTAK` en aan de andere kant een `VERBINDING`, waarbij de kabels achter de `VERBINDING` gelijke kenmerken hebben
+- ❌ Idem, maar met een verschillend `Subnettype` achter de `VERBINDING`
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.22/failing/mskabel_to_lskabel_through_msmof.svg)
+![R.23/passing/lskabel_aftak_eindmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/lskabel_aftak_eindmof.svg)
 
-## R.23 - Verbonden kabels zelfde kenmerken
+- ✅ `LSkabel` aan een `LSmof` met `Functie` `AFTAK EINDMOF`, met `Subnettype` `DISTRIBUTIE`
+- ❌ Idem, maar met `Subnettype` `AANSLUITNET`
 
-### Positief
+### R.25 - Verbonden kabels juiste fase
 
-- Kabel `B` verbonden met kabel `C` via mof `D`, beide kabels hebben een overeenkomende `Bedrijfstoestand`, `Spanningsniveau`, `Subnettype` en `Verbindingnummer`
+De `FaseAanduiding` van kabels die door een mof verbonden zijn moet kloppen met het aantal kabels: bij 2 of 3 kabels moeten alle fasen gelijk zijn, bij 4 kabels moet één kabel `3 Fasen` zijn en de andere drie samen `L1`, `L2` en `L3`. Bij 1 of meer dan 4 kabels vindt geen controle plaats. Alleen `3 Fasen`, `L1`, `L2` en `L3` zijn toegestaan. Bij een `LSmof` met `Functie` `AANSLUIT AFTAK` of `COMBI LS OV` mogen de fasen verschillen.
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.23/passing/mskabel.svg)
+![R.25/passing/msmof_1_cable](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_1_cable.svg)
 
-### Negatief
+- ✅ Mof met 1 kabel (geen controle)
 
-- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Bedrijfstoestand` komt niet overeen
-- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Spanningsniveau` komt niet overeen
-- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Subnettype` komt niet overeen
-- Kabel `B` verbonden met kabel `C` via mof `D`, maar `Verbindingnummer` komt niet overeen
+![R.25/passing/msmof_2_cables_3_fasen](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_2_cables_3_fasen.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.23/failing/mskabel_bedrijfstoestand_mismatch.svg)
+- ✅ Mof met 2 kabels met dezelfde fase
+- ❌ Mof met 2 kabels met verschillende fasen, of met fase `N`
 
-## R.25 - Verbonden kabels juiste fase
+![R.25/passing/msmof_3_cables_3_fasen](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_3_cables_3_fasen.svg)
 
-### Positief
+- ✅ Mof met 3 kabels met dezelfde fase
+- ❌ Mof met 3 kabels met verschillende fasen, of met fase `N`
 
-- Mof `B` met 1 verbonden kabel `C` waarvan de `FaseAanduiding` `N` is
+![R.25/passing/msmof_4_cables](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_4_cables.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_1_cable.svg)
+- ✅ Mof met 4 kabels: `3 Fasen`, `L1`, `L2` en `L3`
+- ❌ Mof met 4 kabels waarbij een fase ontbreekt of dubbel voorkomt, of met fase `N`
 
-- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` gelijk zijn
+![R.25/passing/msmof_5_cables](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_5_cables.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_2_cables_3_fasen.svg)
+- ✅ Mof met 5 kabels (geen controle)
 
-- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` gelijk zijn
+![R.25/passing/lsmof_aansluit_aftak_3_fasen_l1](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/lsmof_aansluit_aftak_3_fasen_l1.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_3_cables_3_fasen.svg)
+- ✅ `LSmof` met `Functie` `AANSLUIT AFTAK` waarvan de verbonden kabels verschillende fasen hebben
+- ❌ Idem, maar met fase `N`, of een `LSmof` met `Functie` `VERBINDING` waarvan de fasen verschillen
 
-- Mof `B` met 4 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L3` zijn  
+![R.25/passing/lsmof_combi_ls_ov](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/lsmof_combi_ls_ov.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_4_cables.svg)
+- ✅ `LSmof` met `Functie` `COMBI LS OV` waarvan de verbonden kabels verschillende fasen hebben
+- ❌ Idem, maar met fase `N`
 
-- Mof `B` met 5 verbonden kabels `C`, `D`, `E`, `F` en `G` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2`, `L3` en `L3` zijn  
+### R.26 - Aantal kabels en mof functie
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/passing/msmof_5_cables.svg)
+Het aantal kabels dat met een mof verbonden is moet passen bij de `Functie` van de mof: 1 kabel bij een eindmof (`EINDMOF`, `EINDDOP`, `LOODKOP`, `EIND GEAARD`), 2 bij een verbinding (`VERBINDING`, `ZEGELWIJZIGING`, `MANTELREPARATIE`), 4 bij `3FASE 3x1FASE`, en bij `AFTAK SPLITSEND` 3 kabels, of 2 als de aftak op een bestaande kabel ligt. Een `Eaardmof` heeft geen functie, maar moet met minstens één `Eaarddraad` verbonden zijn.
 
+![R.26/passing/msmof_eind_geaard](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_eind_geaard.svg)
 
-### Negatief
+- ✅ Eindmof met 1 kabel, of `Eaardmof` met 1 `Eaarddraad`
+- ❌ Verbindingsmof met 1 kabel
 
-- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` `N` is
-- Mof `B` met 2 verbonden kabels `C` en `D` waarvan de `FaseAanduiding` niet gelijk zijn
+![R.26/passing/msmof_mantelreparatie](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_mantelreparatie.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_2_cables.svg)
+- ✅ Verbindingsmof met 2 kabels
+- ❌ Eindmof met 2 kabels, of `AFTAK SPLITSEND` met 2 nieuwe kabels
 
-- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` `N` is
-- Mof `B` met 3 verbonden kabels `C`, `D` en `E` waarvan de `FaseAanduiding` niet gelijk zijn
+![R.26/passing/msmof_aftak_existing_cable](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_aftak_existing_cable.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_3_cables.svg)
+- ✅ `AFTAK SPLITSEND` op een bestaande kabel, met 1 bestaande en 1 nieuwe kabel
+- ❌ `AFTAK SPLITSEND` met 2 bestaande kabels
 
-- Mof `B` met 4 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` `N` is
-- Mof `B` met 2 verbonden kabels `C`, `D`, `E` en `F` waarvan de `FaseAanduiding` respectievelijk `3 Fasen`, `L1`, `L2` en `L1` zijn
+![R.26/passing/msmof_aftak](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_aftak.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.25/failing/msmof_4_cables.svg)
+- ✅ `AFTAK SPLITSEND` met 3 nieuwe kabels
+- ❌ `3FASE 3x1FASE` met 3 kabels
 
-## R.26 - Aantal kabels en mof functie
+![R.26/passing/msmof_3fase_3x1fase](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_3fase_3x1fase.svg)
 
-### Positief
+- ✅ `3FASE 3x1FASE` met 4 kabels
 
-- Mof `B` met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 1 verbonden kabel `C`
+![R.26/failing/eaardmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/failing/eaardmof.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_eind_geaard.svg)
+- ❌ `Eaardmof` zonder `Eaarddraad`, of een mof zonder `Functie`
 
-- Mof `B` met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 2 verbonden kabels `C` en `D`
+### R.36 - Afstand mantelbuis tot inhoud
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_mantelreparatie.svg)
+De inhoud van een `Amantelbuis` (de objecten gekoppeld via `AmantelbuisInhoud`) moet over de hele lengte binnen 1 meter van de mantelbuis liggen. De controle gaat ervan uit dat een mantelbuis zichzelf niet kruist.
 
-- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` respectievelijk `BESTAAND` en `NIEUW` zijn
+![R.36/passing/single_line](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/single_line.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_aftak_existing_cable.svg)
+- ✅ Inhoud exact op een mantelbuis van 1 segment
 
-- Mof `B` met functie `AFTAK SPLITSEND` met 3 verbonden kabels `C` en `D` waarvan de `Status` `NIEUW` is
+![R.36/passing/single_line_offset](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/single_line_offset.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_aftak.svg)
+- ✅ Inhoud binnen 1 m van een mantelbuis van 1 segment
 
-- Mof `B` met functie `3FASE 3x1FASE` met 4 verbonden kabels `C`, `D`, `E` en `F`
+![R.36/passing/multi_line](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/multi_line.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/msmof_3fase_3x1fase.svg)
+- ✅ Inhoud exact op een mantelbuis van meerdere segmenten
 
-- Eaardmof `B` verbonden met Eaarddraad `C`
+![R.36/passing/multi_line_offset](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/multi_line_offset.svg)
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/passing/eaardmof.svg)
+- ✅ Inhoud binnen 1 m van een mantelbuis van meerdere segmenten
 
-### Negatief
+![R.36/passing/u_turn](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/u_turn.svg)
 
-- Mof `B` met functie `EIND GEAARD`, `EINDDOP`, `EINDMOF` of `LOODKOP` met 2 verbonden kabel `C` en `D`
+- ✅ Inhoud exact op een mantelbuis in een U-bocht
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_eind_geaard.svg)
+![R.36/passing/u_turn_offset](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/u_turn_offset.svg)
 
-- Mof `B` met functie `MANTELREPARATIE`, `VERBINDING` of `ZEGELWIJZIGING` met 1 verbonden kabels `C`
+- ✅ Inhoud binnen 1 m van een mantelbuis in een U-bocht
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_mantelreparatie.svg)
+![R.36/passing/complex](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/complex.svg)
 
-- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` `BESTAAND` is
+- ✅ Inhoud met zeer veel coördinaten, waaronder opeenvolgend dezelfde coördinaat
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_aftak_existing_cable.svg)
+![R.36/passing/ends_at_same_position](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/ends_at_same_position.svg)
 
-- Mof `B` met functie `AFTAK SPLITSEND` met 2 verbonden kabels `C` en `D` waarvan de `Status` `NIEUW` is
+- ✅ Inhoud die op exact hetzelfde punt eindigt als de mantelbuis
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_aftak.svg)
+![R.36/passing/exact_same_position](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/passing/exact_same_position.svg)
 
-- Mof `B` met functie `3FASE 3x1FASE` met 3 verbonden kabels `C`, `D` en `E`
+- ✅ Inhoud met exact dezelfde coördinaten als de mantelbuis
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/msmof_3fase_3x1fase.svg)
+![R.36/failing/single_line](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/failing/single_line.svg)
 
-- Eaardmof `B` zonder verbonden Eaardraad
+- ❌ Inhoud niet volledig binnen 1 m van een mantelbuis van 1 segment
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.26/failing/eaardmof.svg)
+![R.36/failing/multi_line](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/failing/multi_line.svg)
 
-## R.36 - Afstand mantelbuis tot inhoud
+- ❌ Inhoud niet volledig binnen 1 m van een mantelbuis van meerdere segmenten
 
-### Positief
+![R.36/failing/u_turn](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.36/failing/u_turn.svg)
 
-- Mantelbuis `C` (bestaand uit 1 segment) waarvan inhoud `B` exact op de mantelbuis ligt
+- ❌ Inhoud niet volledig binnen 1 m van een mantelbuis in een U-bocht
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/single_line.svg)
+### R.39 - Mof verbonden kabels gelijk verbindingnummer
 
-- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` binnen 1m van de mantelbuis ligt
+Kabels die met een `MSmof` of `LSmof` verbonden zijn moeten hetzelfde `Verbindingnummer` hebben als de mof zelf.
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/single_line_offset.svg)
+![R.39/passing/msmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.39/passing/msmof.svg)
 
-- Mantelbuis `B` (bestaand uit meerdere segmenten) waarvan inhoud `C` exact op de mantelbuis ligt
+- ✅ Mof en verbonden kabel met hetzelfde `Verbindingnummer`
+- ❌ Mof en verbonden kabel met een verschillend `Verbindingnummer`
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line.svg)
+### R.43 - Lijn geometrie voor Aanlegtechnieken en nabije objecten
 
-- Mantelbuis `C` (bestaand uit meerdere segmenten) waarvan inhoud `B` binnen 1m van de mantelbuis ligt
+Een `Aaanlegtechniek` en de kabels, aarddraden en mantelbuizen die binnen 1 meter van een `Aaanlegtechniek` liggen, moeten voldoen aan de inmeeteisen voor segmentlengte: ieder segment is minimaal 10 cm en maximaal 50 m lang. De hoek tussen segmenten wordt voor deze objecten door [R.4](#r4---lijn-geometrie) gecontroleerd.
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/multi_line_offset.svg)
+![R.43/passing/aaanlegtechniek](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/passing/aaanlegtechniek.svg)
 
-- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` exact op de mantelbuis ligt
+- ✅ `Aaanlegtechniek` met segmenten net binnen de grenzen
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn.svg)
+![R.43/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/passing/mskabel.svg)
 
-- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` binnen 1m van de mantelbuis ligt
+- ✅ Object binnen 1 m van een `Aaanlegtechniek`, met segmenten binnen de grenzen
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/u_turn_offset.svg)
+![R.43/failing/aaanlegtechniek_line_too_short](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/failing/aaanlegtechniek_line_too_short.svg)
 
-- Mantelbuis `C` waarvan inhoud `B` zeer veel coördinated bevat, waaronder sequentieel hetzelfde coordinaat
+- ❌ `Aaanlegtechniek` met een segment korter dan 10 cm
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/complex.svg)
+![R.43/failing/aaanlegtechniek_line_too_long](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/failing/aaanlegtechniek_line_too_long.svg)
 
-- Mantelbuis `C` waarvan inhoud `B` op exact hetzelfde punt eindigt
+- ❌ `Aaanlegtechniek` met een segment langer dan 50 m
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/ends_at_same_position.svg)
+![R.43/failing/eaarddraad_line_too_short](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/failing/eaarddraad_line_too_short.svg)
 
-- Mantelbuis `C` waarvan inhoud `B` exact dezelfde coödinaten heeft
+- ❌ Object binnen 1 m van een `Aaanlegtechniek` met een segment korter dan 10 cm
 
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/passing/exact_same_position.svg)
+![R.43/failing/amantelbuis_line_too_long](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.43/failing/amantelbuis_line_too_long.svg)
 
-### Negatief
-
-- Mantelbuis `B` (bestaand uit 1 segment) waarvan inhoud `C` niet geheel binnen 1m van de mantelbuis ligt
-
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/single_line.svg)
-
-- Mantelbuis `C` (bestaand uit meerdere segmenten) waarvan inhoud `B` niet geheel binnen 1m van de mantelbuis ligt
-
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/multi_line.svg)
-
-- Mantelbuis `C` (in U-bocht) waarvan inhoud `B` niet geheel binnen 1m van de mantelbuis ligt
-
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.36/failing/u_turn.svg)
-
-## R.39 - Mof verbonden kabels gelijk verbindingnummer
-
-### Positief
-
-- Mof `B` verbonden met kabel `C`, beide met hetzelfde `Verbindingnummer`
-
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.39/passing/msmof.svg)
-
-### Negatief
-
-- Mof `B` verbonden met kabel `C`, met elk een ander `Verbindingnummer`
-
-![image](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/assets/R.39/passing/msmof.svg)
+- ❌ Object binnen 1 m van een `Aaanlegtechniek` met een segment langer dan 50 m
