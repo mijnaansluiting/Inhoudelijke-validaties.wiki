@@ -16,14 +16,15 @@ Dit concept, samen met de hiervoor genoemde definities, zijn verwerkt in de soft
 
 ## Implementatie
 
-Op de pagina [_Toepassen Inhoudelijk Validatie_](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie) staat een gedetailleerd stappenplan om zelf inhoudelijke validatie te implementeren binnen je applicatie. Een aantal uitgewerkte voorbeelden zijn [hier](https://github.com/krn-sytse/Inhoudelijke-validaties-examples) ter inspiratie te vinden. 
+Op de pagina [_Toepassen Inhoudelijk Validatie_](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Toepassen-Inhoudelijke-Validatie) staat een gedetailleerd stappenplan om zelf inhoudelijke validatie te implementeren binnen je applicatie. Een aantal uitgewerkte voorbeelden zijn in [een aparte repository](https://github.com/krn-sytse/Inhoudelijke-validaties-examples) ter inspiratie te vinden. 
 
 ## Testbestanden
 
 Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars extra context bieden bij het integreren van de software in hun oplossing. Extra informatie over de testbestanden, waaronder visualisaties van de testdata, zijn op de pagina [_Validatieregels extra info_](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Validatieregels-extra-info) te vinden. 
 
-## Uitleg versiebenaming en manifest
-In `configuration/versions.xml` staan de NLCS++ versies die support worden door de Inhoudelijke Validatie software. Bij de release van een nieuwe NLCS++ versie moet deze toegevoegd worden aan dit manifest. Als er versies in dit manifest staan die geen folder hebben, dan faalt de pipeline. Ook faalt de pipeline als er folders voor versies in staan die niet geregistreerd staan in het manifest
+## Versiebeheer
+
+In `configuration/versions.xml` staan de NLCS++ versies die ondersteund worden door de Inhoudelijke Validatie software. Bij de release van een nieuwe NLCS++ versie moet deze toegevoegd worden aan dit manifest. Als er versies in dit manifest staan die geen folder hebben, dan faalt de pipeline. Ook faalt de pipeline als er folders voor versies in staan die niet geregistreerd staan in het manifest.
 
 De versienummering van deze software volgt het volgende patroon:
 - Apart Versienummer (los van NLCS++): vYYYY.N.P
