@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> Deze pagina gebruikt herhaaldelijk `vxx.x` als folder root. Hiermee wordt een beschikbare versie bedoeld, zoals `v12.1`.
+> Deze pagina gebruikt herhaaldelijk `vxx.x` als folder root. Hiermee wordt een beschikbare versie uit een release bedoeld, zoals `v12.1`.
 
 # 1. Voeg regel toe aan documentatie
 
