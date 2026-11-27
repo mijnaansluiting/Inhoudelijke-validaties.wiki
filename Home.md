@@ -2,7 +2,7 @@
 
 ## Concept
 
-NLCS++ ondersteunt de verschillende fasen van het aanlegproces: van het aanleveren van de bestaande situatie tot de eindrevisie. Context voor het uitvoeren van inhoudelijke validaties is daarom van belang. 
+NLCS++ Netbeheer ondersteunt de verschillende fasen van het aanlegproces: van het aanleveren van de bestaande situatie tot de eindrevisie. Context voor het uitvoeren van inhoudelijke validaties is daarom van belang. 
 
 Voor het creëren van deze context bestaat er binnen de software de entiteit **Scope**. De attributen Tekeningtype, Status en de Bedrijfstoestand vormen de basis van een Scope. Aan een Scope zijn de **Validatieregels** gekoppeld met de bijbehorende **Ernst** (fout, waarschuwing, informerend). Een Validatieregel geeft de definitie van de betreffende controle. Elke validatieregel is uniek genummerd en is gekoppeld aan de objecttypes die gevalideerd worden (**Validatieobjecten**). Het onderstaande figuur illustreert schematisch de relaties tussen deze entiteiten.
 
@@ -23,25 +23,21 @@ Op de pagina [_Toepassen Inhoudelijk Validatie_](https://github.com/mijnaansluit
 Om de werking van elke validatieregel te testen zijn er [testbestanden](https://github.com/mijnaansluiting/Inhoudelijke-validaties/blob/main/test/rule_validation_data). Deze testbestanden kunnen ontwikkelaars extra context bieden bij het integreren van de software in hun oplossing. Extra informatie over de testbestanden, waaronder visualisaties van de testdata, zijn op de pagina [_Validatieregels extra info_](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki/Validatieregels-extra-info) te vinden. 
 
 ## Versiebeheer
+Met versie v2026.1 is het versienummer van de inhoudelijke validaties niet meer gekoppeld aan de NLCS++ Netbeheer versie. Vanaf deze versie zijn de inhoudelijke validaties geschikt gemaakt om gelijktijdig meerdere NLCS++ Netbeheer versies te ondersteunen.
 
-In `configuration/versions.xml` staan de NLCS++ versies die ondersteund worden door de Inhoudelijke Validatie software. Bij de release van een nieuwe NLCS++ versie moet deze toegevoegd worden aan dit manifest. Als er versies in dit manifest staan die geen folder hebben, dan faalt de pipeline. Ook faalt de pipeline als er folders voor versies in staan die niet geregistreerd staan in het manifest.
+In `configuration/versions.xml` staan de NLCS++ versies die ondersteund worden door de Inhoudelijke Validatie software. Bij een release waar er een nieuwe NLCS++ Netbeheer versie wordt ondersteund, moet deze toegevoegd worden aan dit manifest.
 
-De versienummering van deze software volgt het volgende patroon:
-- Apart Versienummer (los van NLCS++): vYYYY.N.P
-  - Bijvoorbeeld v2026.2.0 of v2026.2.3
-- Niet herleidbaar naar NLCS++
-- YYYY increase wanneer bij de eerste N-release die in een nieuw kalenderjaar wordt uitgebracht; N begint dan weer bij 1
-  Inhoudelijke validaties ondersteunen meerdere NLCS++ versies, welke herleidbaar zijn in een manifest o.i.d.
-  1 softwarepackage bevordert hergebruik.
-- NLCSppValidatieRegels.xml - Aangeven per regel en scope op welke NLCS++ versies deze betrekking hebben.
+De versienummering van de software volgt het volgende patroon: v**YYYY**.**N**.**P**
+
+- **YYYY** increase wanneer bij de eerste N-release die in een nieuw kalenderjaar wordt uitgebracht; **N** begint dan weer bij 1.
 - Soorten changes i.r.t. versienummer:
-  -Aanpassing Validatieregel - Increase N
-  - Bugfix Validatieregel - Increase P
-  - Ernst aanpassing Validatieregel - Increase P/N (discussie
-  - Nieuwe validatieregel - Increase N
-  - Verwijderen validatieregel - Increase N
-  - Nieuwe scope --> Increase N
-  - Aanpassing scope (regel/wel of niet) - Increase N
-  - Verwijderen scope --> Increase N
-  - Ondersteuning nieuwe versie NLCS++ - Increase N
-  - Verwijdering ondersteuning oude versie NLCS++ - Increase N
+  -Aanpassing Validatieregel - Increase **N**
+  - Bugfix Validatieregel/scope - Increase **P**
+  - Ernst aanpassing Validatieregel - Increase **N**
+  - Nieuwe validatieregel - Increase **N**
+  - Verwijderen validatieregel - Increase **N**
+  - Nieuwe scope - Increase **N**
+  - Aanpassing scope (regel/wel of niet) - Increase **N**
+  - Verwijderen scope - Increase **N**
+  - Ondersteuning nieuwe versie NLCS++ Netbeheer - Increase **N**
+  - Verwijdering ondersteuning oude versie NLCS++ Netbeheer - Increase **N**
