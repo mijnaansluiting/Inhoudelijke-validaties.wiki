@@ -278,7 +278,7 @@ Dit levert het volgende op in het rapport. De `geometries` bevat de geometrie va
 </svrl:failed-assert>
 ```
 
-# 2. Voorbeeld: `missing-attributes`
+## 2. Voorbeeld: `missing-attributes`
 
 Regels van soort Verplichte waarde (zoals [R.10](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.10)) en [R.40](https://mijnaansluiting.github.io/Inhoudelijke-validaties/doc/NLCSValidatieRegels.html#R.40) geven een `missing-attributes` mee. Alle ontbrekende of lege kenmerken van een object worden in één `svrl:failed-assert` gerapporteerd, met per kenmerk een `attribute` element.
 
