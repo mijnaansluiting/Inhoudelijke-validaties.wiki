@@ -1,9 +1,8 @@
 > [!IMPORTANT]  
 > In dit document, wordt vaak `vxx.x` of `VersieNummer` gebruikt; dit is <u>**altijd**</u> de NLCS++ versie, zoals v12.1, <u>**niet**</u> de release versie van de inhoudelijke validatie software**
 
-# Voorbeelden
-
-Hieronder is een gedetailleerd stappenplan om zelf inhoudelijke validatie te implementeren binnen je applicatie. Een aantal uitgewerkte voorbeelden zijn [hier](https://github.com/krn-sytse/Inhoudelijke-validaties-examples) ter inspiratie te vinden. 
+> [!NOTE]
+> Hieronder is een gedetailleerd stappenplan om zelf inhoudelijke validatie te implementeren binnen je applicatie. Een aantal uitgewerkte voorbeelden zijn in [een aparte repository](https://github.com/krn-sytse/Inhoudelijke-validaties-examples) ter inspiratie te vinden. 
 
 # Stappenplan validatie
 
