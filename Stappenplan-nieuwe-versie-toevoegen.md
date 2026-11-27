@@ -40,7 +40,7 @@ In `vxx.x/doc/NLCSValidatieRegels.xml` wordt nieuwe documentatie aangemaakt voor
 scripts/generate_and_compare_htmls.sh vxx.x
 scripts/generate_and_compare_svgs.sh vxx.x
 ```
-Hierbij is `vxx.x` de nieuwe versie.
+Hierbij is `vxx.x` de nieuwe NLCS++ Netbeheer versie.
 
 # 5. Maak een release
 Hiervoor wordt het GitHub tag systeem gebruikt. Run het volgende in Git:
@@ -50,3 +50,4 @@ git checkout main && git pull
 git tag vxxxx.x
 git push origin vxxxx.x
 ```
+Hierbij is vxxxx.x de nieuwe inhoudelijke validaties versie. Voor meer informatie zie [hier](https://github.com/mijnaansluiting/Inhoudelijke-validaties/wiki#uitleg-versiebenaming-en-manifest)
