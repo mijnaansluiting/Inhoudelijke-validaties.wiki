@@ -1,5 +1,5 @@
 > [!IMPORTANT]  
-> In dit document, wordt vaak `vxx.x` of `VersieNummer` gebruikt; dit is **altijd** de NLCS++ versie, zoals v12.1, **niet** de release versie van de inhoudelijke validatie software**
+> In dit document, wordt vaak `vxx.x` of `VersieNummer` gebruikt; dit is <u>**altijd**</u> de NLCS++ versie, zoals v12.1, <u>**niet**</u> de release versie van de inhoudelijke validatie software**
 
 # Voorbeelden
 
