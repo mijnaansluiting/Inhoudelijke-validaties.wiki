@@ -14,7 +14,8 @@ Hieronder volgt een overzicht van alle validatieregels met geometrische testdata
 
 Per regel staat eerst een algemene omschrijving van wat de regel test, gevolgd door één afbeelding per unieke testsituatie. Veel testbestanden verschillen alleen in objecttype of kenmerken (bijv. `MSkabel` vs. `LSkabel`, of `Fase` `L1` vs. `L2`) en leveren dezelfde afbeelding op; die situaties zijn onder één afbeelding samengevoegd. Bij elke afbeelding staat of de validatie moet slagen (✅) of falen (❌).
 
-De afbeeldingen tonen de `Status` van objecten niet. Objecten met `Status` `VERWIJDERD` tellen bij R.20 t/m R.23, R.25, R.26 en R.39 niet als verbonden, ook als hun geometrie een ander object raakt. Waar zo'n object het verschil maakt, wordt het bij de afbeelding met zijn label genoemd.
+> [!NOTE]
+> De afbeeldingen tonen de `Status` van objecten niet. Objecten met `Status` `VERWIJDERD` tellen bij R.20 t/m R.23, R.25, R.26 en R.39 niet als verbonden, ook als hun geometrie een ander object raakt. Waar een verwijderd object het verschil maakt, wordt het bij de afbeelding met zijn label genoemd.
 
 ## v12.1
 
