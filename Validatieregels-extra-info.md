@@ -14,6 +14,8 @@ Hieronder volgt een overzicht van alle validatieregels met geometrische testdata
 
 Per regel staat eerst een algemene omschrijving van wat de regel test, gevolgd door één afbeelding per unieke testsituatie. Veel testbestanden verschillen alleen in objecttype of kenmerken (bijv. `MSkabel` vs. `LSkabel`, of `Fase` `L1` vs. `L2`) en leveren dezelfde afbeelding op; die situaties zijn onder één afbeelding samengevoegd. Bij elke afbeelding staat of de validatie moet slagen (✅) of falen (❌).
 
+De afbeeldingen tonen de `Status` van objecten niet. Objecten met `Status` `VERWIJDERD` tellen bij R.20 t/m R.23, R.25, R.26 en R.39 niet als verbonden, ook als hun geometrie een ander object raakt. Waar zo'n object het verschil maakt, wordt het bij de afbeelding met zijn label genoemd.
+
 ## v12.1
 
 ### R.3 - Geometrie binnen Projectvlak
@@ -78,7 +80,7 @@ Lijnen en de omtrek van vlakken moeten voldoen aan de inmeeteisen: ieder segment
 
 ### R.20 - Topologie punt objecten Elec
 
-Puntobjecten van Elec (moffen en overdrachtspunten) mogen niet zweven, maar moeten op een kabel van het juiste netvlak liggen: MS-punten op een `MSkabel`, LS-punten en `Eaardmof` op een `LSkabel`. Het punt mag op een uiteinde, een knik of midden op een segment van de kabel liggen.
+Puntobjecten van Elec (moffen en overdrachtspunten) mogen niet zweven, maar moeten op een kabel van het juiste netvlak liggen: MS-punten op een `MSkabel`, LS-punten en `Eaardmof` op een `LSkabel`. Het punt mag op een uiteinde, een knik of midden op een segment van de kabel liggen. Een kabel met `Status` `VERWIJDERD` telt niet mee.
 
 ![R.20/passing/msmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.20/passing/msmof.svg)
 
@@ -92,9 +94,13 @@ Puntobjecten van Elec (moffen en overdrachtspunten) mogen niet zweven, maar moet
 
 - ❌ Punt dat op een kabel van een ander netvlak ligt
 
+![R.20/failing/msmof_connected_to_verwijderd_mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.20/failing/msmof_connected_to_verwijderd_mskabel.svg)
+
+- ❌ Punt dat alleen op een kabel met `Status` `VERWIJDERD` ligt (kabel `C`)
+
 ### R.21 - Geldig eindpunt kabel
 
-Beide uiteinden van een kabel moeten verbonden zijn met een object dat voor dat kabeltype een geldig eindpunt is (bijv. een mof, overdrachtspunt, `MSstation` of `LSkast`). Kabels met `Bedrijfstoestand` `VERLATEN` en uiteinden buiten het projectvlak worden niet gecontroleerd.
+Beide uiteinden van een kabel moeten verbonden zijn met een object dat voor dat kabeltype een geldig eindpunt is (bijv. een mof, overdrachtspunt, `MSstation` of `LSkast`). Kabels met `Bedrijfstoestand` `VERLATEN` en uiteinden buiten het projectvlak worden niet gecontroleerd. Een object met `Status` `VERWIJDERD` is geen geldig eindpunt.
 
 ![R.21/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/passing/mskabel.svg)
 
@@ -121,18 +127,30 @@ Beide uiteinden van een kabel moeten verbonden zijn met een object dat voor dat 
 
 - ❌ Kabel met één geldig en één onverbonden uiteinde
 
+![R.21/failing/lskabel_ends_at_verwijderd_lsmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/failing/lskabel_ends_at_verwijderd_lsmof.svg)
+
+- ❌ Kabel waarvan één uiteinde op een mof met `Status` `VERWIJDERD` ligt (mof `D`)
+
+![R.21/failing/mskabel_ends_at_verwijderd_msstation](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.21/failing/mskabel_ends_at_verwijderd_msstation.svg)
+
+- ❌ Kabel waarvan één uiteinde op een station met `Status` `VERWIJDERD` ligt (station `D`)
+
 ### R.22 - Kabels zelfde Netvlak
 
-Kabels die via een mof met elkaar verbonden zijn moeten van hetzelfde netvlak zijn: een `MSkabel` mag via een `MSmof` alleen met een andere `MSkabel` verbonden zijn, en een `LSkabel` via een `LSmof` alleen met een andere `LSkabel`.
+Kabels die via een mof met elkaar verbonden zijn moeten van hetzelfde netvlak zijn: een `MSkabel` mag via een `MSmof` alleen met een andere `MSkabel` verbonden zijn, en een `LSkabel` via een `LSmof` alleen met een andere `LSkabel`. Moffen en kabels met `Status` `VERWIJDERD` tellen niet mee.
 
 ![R.22/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.22/passing/mskabel.svg)
 
 - ✅ Twee kabels en een mof van hetzelfde netvlak
 - ❌ Twee kabels via een mof verbonden, waarbij één kabel van een ander netvlak is (LS, MS of HS)
 
+![R.22/passing/lskabel_to_verwijderd_mskabel_through_lsmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.22/passing/lskabel_to_verwijderd_mskabel_through_lsmof.svg)
+
+- ✅ `LSkabel` `B` en `MSkabel` `C` via `LSmof` `D`, waarbij de `MSkabel` of de mof `Status` `VERWIJDERD` heeft
+
 ### R.23 - Verbonden kabels juiste kenmerken
 
-Kabels die via een mof met elkaar verbonden zijn moeten dezelfde `Bedrijfstoestand`, `Subnettype`, `Verbindingnummer` en `Spanningsniveau` hebben. Bij een `LSmof` hangen de uitzonderingen af van de `Functie`: bij `AANSLUIT AFTAK` mogen `Subnettype` en `Spanningsniveau` verschillen, bij `COMBI LS OV` alleen `Spanningsniveau`. Een `LSkabel` aan een `LSmof` met `Functie` `AFTAK EINDMOF` moet `Subnettype` `DISTRIBUTIE` hebben.
+Kabels die via een mof met elkaar verbonden zijn moeten dezelfde `Bedrijfstoestand`, `Subnettype`, `Verbindingnummer` en `Spanningsniveau` hebben. Bij een `LSmof` hangen de uitzonderingen af van de `Functie`: bij `AANSLUIT AFTAK` mogen `Subnettype` en `Spanningsniveau` verschillen, bij `COMBI LS OV` alleen `Spanningsniveau`. Een `LSkabel` aan een `LSmof` met `Functie` `AFTAK EINDMOF` moet `Subnettype` `DISTRIBUTIE` hebben. Moffen en kabels met `Status` `VERWIJDERD` tellen niet mee.
 
 ![R.23/passing/mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/mskabel.svg)
 
@@ -154,9 +172,13 @@ Kabels die via een mof met elkaar verbonden zijn moeten dezelfde `Bedrijfstoesta
 - ✅ `LSkabel` aan een `LSmof` met `Functie` `AFTAK EINDMOF`, met `Subnettype` `DISTRIBUTIE`
 - ❌ Idem, maar met `Subnettype` `AANSLUITNET`
 
+![R.23/passing/mskabel_connected_to_verwijderd_mskabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.23/passing/mskabel_connected_to_verwijderd_mskabel.svg)
+
+- ✅ Twee kabels via een mof verbonden, met verschillende kenmerken, waarbij kabel `C` `Status` `VERWIJDERD` heeft
+
 ### R.25 - Verbonden kabels juiste fase
 
-De `FaseAanduiding` van kabels die door een mof verbonden zijn moet kloppen met het aantal kabels: bij 2 of 3 kabels moeten alle fasen gelijk zijn, bij 4 kabels moet één kabel `3 Fasen` zijn en de andere drie samen `L1`, `L2` en `L3`. Bij 1 of meer dan 4 kabels vindt geen controle plaats. Alleen `3 Fasen`, `L1`, `L2` en `L3` zijn toegestaan. Bij een `LSmof` met `Functie` `AANSLUIT AFTAK` of `COMBI LS OV` mogen de fasen verschillen.
+De `FaseAanduiding` van kabels die door een mof verbonden zijn moet kloppen met het aantal kabels: bij 2 of 3 kabels moeten alle fasen gelijk zijn, bij 4 kabels moet één kabel `3 Fasen` zijn en de andere drie samen `L1`, `L2` en `L3`. Bij 1 of meer dan 4 kabels vindt geen controle plaats. Alleen `3 Fasen`, `L1`, `L2` en `L3` zijn toegestaan. Bij een `LSmof` met `Functie` `AANSLUIT AFTAK` of `COMBI LS OV` mogen de fasen verschillen. Kabels met `Status` `VERWIJDERD` tellen niet mee.
 
 ![R.25/passing/msmof_1_cable](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_1_cable.svg)
 
@@ -170,6 +192,7 @@ De `FaseAanduiding` van kabels die door een mof verbonden zijn moet kloppen met 
 ![R.25/passing/msmof_3_cables_3_fasen](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_3_cables_3_fasen.svg)
 
 - ✅ Mof met 3 kabels met dezelfde fase
+- ✅ Mof met 2 kabels met dezelfde fase en een derde kabel met een andere fase, die `Status` `VERWIJDERD` heeft (kabel `E`)
 - ❌ Mof met 3 kabels met verschillende fasen, of met fase `N`
 
 ![R.25/passing/msmof_4_cables](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.25/passing/msmof_4_cables.svg)
@@ -193,27 +216,37 @@ De `FaseAanduiding` van kabels die door een mof verbonden zijn moet kloppen met 
 
 ### R.26 - Aantal kabels en mof functie
 
-Het aantal kabels dat met een mof verbonden is moet passen bij de `Functie` van de mof: 1 kabel bij een eindmof (`EINDMOF`, `EINDDOP`, `LOODKOP`, `EIND GEAARD`), 2 bij een verbinding (`VERBINDING`, `ZEGELWIJZIGING`, `MANTELREPARATIE`), 4 bij `3FASE 3x1FASE`, en bij `AFTAK SPLITSEND` 3 kabels, of 2 als de aftak op een bestaande kabel ligt. Een `Eaardmof` heeft geen functie, maar moet met minstens één `Eaarddraad` verbonden zijn.
+Het aantal kabels dat met een mof verbonden is moet passen bij de `Functie` van de mof:
+
+- 1 kabel bij `EINDMOF`, `EINDDOP`, `LOODKOP`, `EIND GEAARD` en `AFTAK EINDMOF`
+- 2 kabels bij `VERBINDING`, `ZEGELWIJZIGING`, `MANTELREPARATIE`, `AANSLUIT AFTAK` en `AFTAK NIET SPLITSEND`
+- 3 kabels bij `AFTAK SPLITSEND` en `COMBI LS OV`
+- 4 kabels bij `3FASE 3x1FASE`
+
+Een kabel die door de mof heen loopt telt als 1 kabel, net als een kabel die bij de mof eindigt. Kabels met `Status` `VERWIJDERD` tellen niet mee. Een `Eaardmof` heeft geen functie, maar moet met minstens één `Eaarddraad` verbonden zijn.
 
 ![R.26/passing/msmof_eind_geaard](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_eind_geaard.svg)
 
-- ✅ Eindmof met 1 kabel, of `Eaardmof` met 1 `Eaarddraad`
-- ❌ Verbindingsmof met 1 kabel
+- ✅ Mof met 1 kabel bij een functie die 1 kabel vraagt, of `Eaardmof` met 1 `Eaarddraad`
+- ❌ Mof met 1 kabel bij `VERBINDING`, `ZEGELWIJZIGING` of `MANTELREPARATIE`
+- ❌ `Eaardmof` waarvan de enige `Eaarddraad` `Status` `VERWIJDERD` heeft (aarddraad `C`)
 
 ![R.26/passing/msmof_mantelreparatie](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_mantelreparatie.svg)
 
-- ✅ Verbindingsmof met 2 kabels
-- ❌ Eindmof met 2 kabels, of `AFTAK SPLITSEND` met 2 nieuwe kabels
+- ✅ Mof met 2 kabels bij `VERBINDING`, `ZEGELWIJZIGING` of `MANTELREPARATIE`
+- ❌ Mof met 2 kabels bij een functie die 1 kabel vraagt, of bij `AFTAK SPLITSEND` of `COMBI LS OV`
+- ❌ `VERBINDING` waarvan kabel `D` `Status` `VERWIJDERD` heeft, zodat er maar 1 kabel telt
 
-![R.26/passing/msmof_aftak_existing_cable](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_aftak_existing_cable.svg)
+![R.26/passing/msmof_aftak_splitsend](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_aftak_splitsend.svg)
 
-- ✅ `AFTAK SPLITSEND` op een bestaande kabel, met 1 bestaande en 1 nieuwe kabel
-- ❌ `AFTAK SPLITSEND` met 2 bestaande kabels
+- ✅ Mof met 3 kabels bij `AFTAK SPLITSEND` of `COMBI LS OV`
+- ✅ `VERBINDING` met 3 kabels, waarvan kabel `D` `Status` `VERWIJDERD` heeft, zodat er 2 kabels tellen
+- ❌ Mof met 3 kabels bij `AANSLUIT AFTAK` of `AFTAK NIET SPLITSEND` (de hoofdkabel is bij de mof gesplitst), of bij `3FASE 3x1FASE`
 
-![R.26/passing/msmof_aftak](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_aftak.svg)
+![R.26/passing/lsmof_aftak_niet_splitsend](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/lsmof_aftak_niet_splitsend.svg)
 
-- ✅ `AFTAK SPLITSEND` met 3 nieuwe kabels
-- ❌ `3FASE 3x1FASE` met 3 kabels
+- ✅ `AANSLUIT AFTAK` of `AFTAK NIET SPLITSEND` op een doorlopende kabel `C`, met een aftakkende kabel `D` (2 kabels)
+- ❌ `AFTAK SPLITSEND` op een doorlopende kabel: die telt als 1 kabel, dus 2 kabels in plaats van 3
 
 ![R.26/passing/msmof_3fase_3x1fase](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.26/passing/msmof_3fase_3x1fase.svg)
 
@@ -277,12 +310,16 @@ De inhoud van een `Amantelbuis` (de objecten gekoppeld via `AmantelbuisInhoud`) 
 
 ### R.39 - Mof verbonden kabels gelijk verbindingnummer
 
-Kabels die met een `MSmof` of `LSmof` verbonden zijn moeten hetzelfde `Verbindingnummer` hebben als de mof zelf.
+Kabels die met een `MSmof` of `LSmof` verbonden zijn moeten hetzelfde `Verbindingnummer` hebben als de mof zelf. Kabels met `Status` `VERWIJDERD` tellen niet mee.
 
 ![R.39/passing/msmof](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.39/passing/msmof.svg)
 
 - ✅ Mof en verbonden kabel met hetzelfde `Verbindingnummer`
 - ❌ Mof en verbonden kabel met een verschillend `Verbindingnummer`
+
+![R.39/passing/msmof_verwijderd_kabel](https://raw.githubusercontent.com/mijnaansluiting/Inhoudelijke-validaties/refs/heads/develop/v12.1/assets/R.39/passing/msmof_verwijderd_kabel.svg)
+
+- ✅ Mof en kabel `C` met hetzelfde `Verbindingnummer`, en kabel `D` met een ander `Verbindingnummer` die `Status` `VERWIJDERD` heeft
 
 ### R.43 - Lijn geometrie voor Aanlegtechnieken en nabije objecten
 
